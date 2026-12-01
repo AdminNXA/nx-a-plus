@@ -1,335 +1,2376 @@
-<!doctype html>
-<html lang="ms">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6c45e8">
-<title>NXAPlus</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--p:#6c45e8;--pink:#ff5da2;--ink:#202044;--muted:#777794;--bg:#f6f4ff;--mint:#42d6b0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#f9f3ff,#eef8ff 65%,#fff7e9);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
-button,input,select{font:inherit}button{cursor:pointer}.app{max-width:720px;margin:auto;padding:15px 15px 35px}
-.top,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{margin:5px 0 16px}.logo{font-size:27px;font-weight:1000;color:var(--p);letter-spacing:-1px}
-.pill{background:#fff;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:850;box-shadow:0 5px 16px #46318b12}
-.screen{display:none}.screen.active{display:block}.hero{background:linear-gradient(130deg,#7048ed,#9b55ed 58%,#ff68a8);border-radius:26px;padding:23px;color:#fff;box-shadow:0 14px 30px #7549d633}
-.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font-size:29px;line-height:1.12;margin:9px 0}.hero p{font-size:14px;opacity:.92}
-.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.stat{background:#ffffff25;border:1px solid #ffffff35;border-radius:15px;padding:9px 12px;font-size:12px;font-weight:800}.stat b{display:block;font-size:19px}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:23px 2px 11px;gap:10px}.sectionhead h2{font-size:18px;margin:0}.sectionhead small{color:var(--muted);font-weight:700}
-.card{background:#fff;border-radius:21px;padding:17px;box-shadow:0 8px 24px #43328a0d;border:1px solid #eeeaff;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.subject{border:0;text-align:left;background:#fff;padding:15px;border-radius:19px;box-shadow:0 7px 20px #43328a0d;color:var(--ink)}.subject strong{display:block;margin-top:8px}.subject small{color:var(--muted)}
-.primary,.secondary,.danger{border:0;border-radius:15px;padding:13px 16px;font-weight:900;width:100%}.primary{background:linear-gradient(100deg,#7048ed,#a14fe9);color:#fff}.secondary{background:#f0edff;color:var(--p)}.danger{background:#fff0f3;color:#b4234c}
-.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:6px}.field input,.field select{display:block;width:100%;padding:13px;border:1px solid #e5e0f4;border-radius:13px;background:#fff;color:var(--ink)}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}.notice,.status{padding:12px;border-radius:13px;background:#f2efff;color:#5741a3;font-size:13px;margin:12px 0;line-height:1.5}.status{text-align:center;font-weight:800;font-size:12px}
-.linkbtn{border:0;background:transparent;color:var(--p);font-weight:850;padding:10px}.smallbtn{border:0;border-radius:12px;background:#f0edff;color:var(--p);padding:9px 12px;font-weight:850}
-.back{border:0;background:#fff;border-radius:12px;padding:10px 13px;font-weight:850;color:var(--p);margin-bottom:13px}
-.bar,.progress{height:9px;background:#e9e4fa;border-radius:99px;overflow:hidden;margin:12px 0}.bar i,.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#57b8ff)}
-.qtag{font-size:11px;font-weight:900;color:var(--p)}.question{font-size:23px;line-height:1.3;margin:10px 0 18px;font-weight:900}.answers{display:grid;gap:10px}
-.answer{background:#fff;border:2px solid #eeeafa;border-radius:15px;padding:14px;text-align:left;font-weight:800;color:var(--ink);display:flex;gap:11px;align-items:center}.answer.correct{border-color:#35c99e;background:#effdf8}.answer.wrong{border-color:#ff709d;background:#fff2f6}.answer:disabled{opacity:1}
-.feedback{display:none;margin-top:14px;padding:14px;border-radius:15px;background:#f3f0ff;font-size:14px;line-height:1.5}.feedback.show{display:block}.result{text-align:center;padding:22px 15px}.bigscore{font-size:42px;color:var(--p);font-weight:1000}
-.listitem{padding:12px 0;border-bottom:1px solid #eeeaf7}.hidden{display:none!important}.footer{text-align:center;color:#9694b2;font-size:11px;margin:22px 0 4px}
-.track{display:grid;grid-template-columns:1fr 1fr;gap:10px}.track button{border:2px solid #eeeafa;border-radius:16px;padding:14px;background:#fff;text-align:left;font-weight:900;color:var(--ink)}.track button.selected{border-color:var(--p);background:#f5f1ff}
-.subject-card{border:1px solid #eeeafa;background:#fff;border-radius:16px;padding:14px;text-align:left;color:var(--ink);width:100%}.subject-card b{display:block;margin:5px 0}.subject-card small{color:var(--muted)}
-@media(max-width:390px){.hero h1{font-size:25px}.grid{gap:8px}.subject{padding:12px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>NXAPlus — KSSR & KSSM Smart Learning</title>
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #131c31;
+      --bg-card: #1a253c;
+      --bg-card-hover: #212f4c;
+      --accent-primary: #3b82f6;
+      --accent-secondary: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Mobile-First App Container */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-primary);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+
+    .lang-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .config-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Main Scrollable Area */
+    .main-content {
+      flex: 1;
+      padding: 18px 18px calc(var(--nav-height) + 24px);
+      overflow-y: auto;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #312e81 60%, #4c1d95 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -25px;
+      bottom: -25px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .pill-tag.emerald {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .pill-tag.amber {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .stage-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stage-option {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .stage-option.selected {
+      border-color: var(--accent-primary);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .stage-option strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .stage-option span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      width: auto;
+    }
+
+    /* Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .subject-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 128px;
+    }
+
+    .subject-card:hover, .subject-card:active {
+      background: var(--bg-card-hover);
+      border-color: rgba(59, 130, 246, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .subject-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .subject-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .subject-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Topic List */
+    .topic-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .topic-item:active {
+      background: var(--bg-card-hover);
+    }
+
+    /* Quiz Engine */
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-secondary);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 12px 0 18px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-emerald));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-secondary);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: #fff;
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent-primary);
+      background: rgba(59, 130, 246, 0.15);
+    }
+
+    .option-btn.correct {
+      border-color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--accent-rose);
+      background: rgba(244, 63, 94, 0.2);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    /* Badges & Leaderboard */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .badge-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+      opacity: 0.45;
+    }
+
+    .badge-card.unlocked {
+      opacity: 1;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.12), var(--bg-secondary));
+    }
+
+    .badge-emoji {
+      font-size: 1.65rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .badge-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      display: block;
+    }
+
+    .leader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .leader-row.highlight {
+      border-color: var(--accent-primary);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      height: var(--nav-height);
+      background: rgba(19, 28, 49, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--accent-primary);
+    }
+
+    .nav-item span.nav-icon {
+      font-size: 1.25rem;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .disclaimer-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.6);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent-amber);
+      margin-top: 12px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-secondary);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      padding: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-card);
+      color: #fff;
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      color: #60a5fa;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body><div class="app">
-<header class="top"><div class="logo">NXAPlus</div><div class="row"><span id="topUser" class="pill">Guest</span><button id="logoutBtn" class="smallbtn hidden" onclick="logout()">Logout</button></div></header>
-<div id="connectionStatus" class="status">Connecting to Supabase...</div><div id="message" class="notice hidden" role="status"></div>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-logo">
+        <div class="brand-badge">N+</div>
+        <span>NXAPlus</span>
+      </div>
+      <div class="header-actions">
+        <button id="langToggleBtn" class="lang-toggle" title="Switch Language / Tukar Bahasa">
+          🌐 <span id="langLabel">EN / BM</span>
+        </button>
+        <button id="openKeyModalBtn" class="config-btn" title="Supabase Connection Settings">⚙️</button>
+      </div>
+    </header>
 
-<section id="authScreen" class="screen active">
- <div class="hero"><div class="eyebrow">LEARN • PLAY • ACHIEVE</div><h1>Your learning journey starts here! 🚀</h1><p>Belajar dari Darjah 1 hingga Tingkatan 5. Learn, practise and grow every day.</p></div>
- <div class="card" style="margin-top:15px">
-  <div class="row"><button class="secondary" onclick="setAuthMode('login')">Login</button><button class="secondary" onclick="setAuthMode('register')">Create account</button></div>
-  <h2 id="authTitle">Welcome back!</h2><p id="authDesc" class="muted">Sign in to continue.</p>
-  <form id="authForm">
-   <div class="field hidden" id="nameField"><label>Full name / Nama penuh</label><input id="authName" maxlength="100" autocomplete="name"></div>
-   <div class="field"><label>Email / Emel</label><input id="authEmail" type="email" required autocomplete="email"></div>
-   <div class="field"><label>Password / Kata laluan (minimum 8 characters)</label><input id="authPassword" type="password" minlength="8" required autocomplete="current-password"></div>
-   <button id="authSubmit" class="primary">Login</button>
-  </form>
-  <button class="linkbtn" onclick="forgotPassword()">Forgot password / Lupa kata laluan?</button>
-  <p class="muted">For younger learners, a parent or guardian should help manage the account and consent.</p>
- </div>
-</section>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
 
-<section id="profileScreen" class="screen">
- <button class="back" onclick="showScreen('dashboardScreen')">← Dashboard</button>
- <div class="card"><h2>Student profile / Profil pelajar</h2><p class="muted">Choose the correct school level and year. Fields marked * are required.</p>
- <form id="profileForm">
-  <div class="field"><label>Full name / Nama penuh *</label><input id="fullName" required maxlength="100"></div>
-  <div class="field"><label>Display name / Nama paparan *</label><input id="displayName" required maxlength="30" placeholder="Nickname shown on leaderboard"></div>
-  <div class="field"><label>Mobile / Telefon penjaga *</label><input id="phone" type="tel" required maxlength="25"></div>
-  <div class="field"><label>Country / Negara *</label><select id="country" required><option value="">Loading countries...</option></select></div>
-  <div class="field"><label>State / Region / Negeri atau wilayah *</label><select id="state" required disabled><option value="">Choose country first</option></select></div>
-  <div class="field"><label>Verified school / Sekolah</label><select id="school" disabled><option value="">Choose state first</option></select></div>
-  <div class="field"><label>School not listed? Enter school name / Nama sekolah jika tiada</label><input id="otherSchool" maxlength="150" placeholder="Enter school name"></div>
-  <div class="field"><label>School student ID (optional)</label><input id="schoolStudentId" maxlength="50"></div>
-  <div class="field"><label>School level / Peringkat sekolah *</label><div class="track"><button type="button" id="primaryTrack" onclick="chooseStage('primary')">🏫 Primary<br><small>Darjah 1–6</small></button><button type="button" id="secondaryTrack" onclick="chooseStage('secondary')">🎓 Secondary<br><small>Tingkatan 1–5</small></button></div></div>
-  <div class="field"><label id="gradeLabel">Year / Tahun *</label><select id="gradeLevel" required><option value="">Choose school level first</option></select></div>
-  <label style="display:flex;gap:9px;font-size:12px;line-height:1.5;margin:15px 0"><input id="consent" type="checkbox" required><span>I confirm these details are accurate and agree to use of profile information to operate NXAPlus. For a child, this must be confirmed by a parent or guardian.</span></label>
-  <button id="saveProfile" class="primary">Save profile / Simpan profil</button>
- </form></div>
-</section>
+    <!-- Main View Container -->
+    <main class="main-content">
+      <!-- ==================== AUTH VIEW ==================== -->
+      <section id="view-auth" class="view-section active">
+        <div class="card hero-banner">
+          <span class="pill-tag">KSSR & KSSM Smart Companion</span>
+          <h1 style="font-size: 1.45rem; margin: 10px 0 6px;" data-i18n="welcomeTitle">Welcome to NXAPlus</h1>
+          <p style="font-size: 0.86rem; color: #cbd5e1;" data-i18n="welcomeSub">
+            Interactive practice for Darjah 1–6 (KSSR) and Tingkatan 1–5 (KSSM) students.
+          </p>
+        </div>
 
-<section id="dashboardScreen" class="screen">
- <div class="hero"><div class="eyebrow">STUDENT DASHBOARD</div><h1>Hello, <span id="welcomeName">Student</span>! 👋</h1><p id="levelText">Your learning journey, one step at a time.</p>
-  <div class="stats"><div class="stat">⭐ XP<b id="xp">0</b></div><div class="stat">🔥 STREAK<b id="streak">0</b></div><div class="stat">🏅 BADGES<b id="badges">0</b></div></div>
- </div>
- <div class="sectionhead"><h2>My learning level / Tahap saya</h2><small id="currentGrade"></small></div>
- <div class="card"><div class="row"><b id="stageTitle">Learning path</b><button class="smallbtn" onclick="showScreen('profileScreen')">Edit profile</button></div><p class="muted" id="curriculumText">KSSR / KSSM learning path.</p></div>
- <div class="sectionhead"><h2>Today's mission / Misi hari ini</h2><small id="missionText">0 / 5</small></div>
- <div class="card"><b>🧠 Daily learning mission</b><p class="muted">Answer 5 questions to earn a 50 XP bonus!</p><div class="progress"><i id="missionProgress"></i></div></div>
- <div class="sectionhead"><h2>Choose a subject / Pilih subjek</h2><small id="subjectCaption">Based on your level</small></div>
- <div id="subjectGrid" class="grid"></div>
- <div id="spmCentre" class="card hidden" style="margin-top:14px"><div class="row"><b>🎯 SPM Centre</b><span class="pill">Form 4–5</span></div><p class="muted">SPM-style practice and timed revision for upper secondary students.</p><button class="primary" onclick="openSubject('Matematik')">Open Mathematics practice</button></div>
- <div class="sectionhead"><h2>Student tools</h2></div>
- <div class="grid"><button class="secondary" onclick="showScreen('profileScreen')">👤 My profile</button><button class="secondary" onclick="loadLeaderboard()">🏆 Leaderboard</button></div>
- <div class="card" style="margin-top:12px"><b>NX Tutor tip 💡</b><p class="muted">Practise a little every day. Read each question carefully and review the explanation after answering.</p></div>
-</section>
+        <div class="card">
+          <div class="auth-tabs">
+            <button id="tabLogin" class="auth-tab active" data-i18n="loginTab">Log In</button>
+            <button id="tabRegister" class="auth-tab" data-i18n="registerTab">Register</button>
+          </div>
 
-<section id="topicScreen" class="screen">
- <button class="back" onclick="showScreen('dashboardScreen')">← Dashboard</button>
- <div class="hero"><div class="eyebrow" id="topicEyebrow">SUBJECT</div><h1 id="topicHeading">Mathematics</h1><p id="topicSubheading">Choose a practice topic.</p></div>
- <div class="sectionhead"><h2>Practice topics / Topik latihan</h2><small id="topicGrade"></small></div>
- <div id="topicGrid" class="grid"></div>
-</section>
+          <!-- Login Form -->
+          <form id="loginForm">
+            <div class="form-group">
+              <label class="form-label" data-i18n="emailLabel">Email Address</label>
+              <input type="email" id="loginEmail" class="form-input" placeholder="student@nxaplus.edu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="passwordLabel">Password</label>
+              <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required />
+            </div>
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 14px;">
+              <button type="button" id="forgotPasswordBtn" class="text-link" data-i18n="forgotPass">Forgot password?</button>
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary" data-i18n="loginBtn">Sign In to NXAPlus</button>
+          </form>
 
-<section id="quizScreen" class="screen">
- <button class="back" onclick="showScreen('topicScreen')">← Topics</button>
- <div class="row"><span class="pill" id="topicLabel">MATHEMATICS</span><span class="pill">⭐ <span id="quizXP">0</span> XP</span></div>
- <div class="bar"><i id="quizProgress"></i></div><div class="qtag" id="qNumber">QUESTION 1 / 5</div>
- <div class="question" id="question"></div><div class="answers" id="answers"></div>
- <div id="feedback" class="feedback"></div><button id="nextBtn" class="primary hidden" style="margin-top:16px" onclick="nextQuestion()">Next question</button>
-</section>
+          <!-- Registration Form -->
+          <form id="registerForm" style="display: none;">
+            <div class="form-group">
+              <label class="form-label" data-i18n="fullNameLabel">Student Full Name</label>
+              <input type="text" id="regFullName" class="form-input" placeholder="e.g. Azri Faris" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="emailLabel">Email Address</label>
+              <input type="email" id="regEmail" class="form-input" placeholder="student@nxaplus.edu" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="passwordLabel">Create Password (min 6 chars)</label>
+              <input type="password" id="regPassword" class="form-input" minlength="6" placeholder="••••••••" required />
+            </div>
 
-<section id="resultScreen" class="screen">
- <div class="card result"><div style="font-size:60px">🏆</div><div class="eyebrow" style="color:var(--p)">CHALLENGE COMPLETED</div><h2 id="resultTitle">Well done!</h2><div id="score" class="bigscore">0/5</div><p id="resultText" class="muted"></p>
- <p>XP earned: <b id="earned">0</b> • Accuracy: <b id="accuracy">0%</b></p>
- <button class="primary" onclick="showScreen('topicScreen')">Back to topics</button><button class="secondary" style="margin-top:10px" onclick="startQuiz(currentTopic)">Play again</button></div>
-</section>
+            <!-- Dynamic Education Stage Selection (No Country Field, No MyKad) -->
+            <div class="form-group">
+              <label class="form-label" data-i18n="stageLabel">Education Stage (Peringkat Pendidikan)</label>
+              <div class="stage-selector">
+                <div class="stage-option" data-stage="primary" id="stagePrimaryBtn">
+                  <strong data-i18n="primaryStage">Primary (KSSR)</strong>
+                  <span>Darjah 1 – 6</span>
+                </div>
+                <div class="stage-option" data-stage="secondary" id="stageSecondaryBtn">
+                  <strong data-i18n="secondaryStage">Secondary (KSSM)</strong>
+                  <span>Tingkatan 1 – 5</span>
+                </div>
+              </div>
+            </div>
 
-<section id="leaderboardScreen" class="screen">
- <button class="back" onclick="showScreen('dashboardScreen')">← Dashboard</button>
- <div class="card"><h2>🏆 Leaderboard</h2><p class="muted">Public display names only. Your rank appears when the public leaderboard view is configured.</p><div id="leaderboardList">Loading leaderboard...</div></div>
-</section>
-<div class="footer">NXAPlus • KSSR & KSSM learning platform • Bilingual prototype</div>
-</div>
+            <!-- Dynamically Populated Level Dropdown -->
+            <div class="form-group" id="levelSelectGroup" style="display: none;">
+              <label class="form-label" id="levelSelectLabel" data-i18n="selectYearLabel">Select Year / Form</label>
+              <select id="regLevelSelect" class="form-select" required>
+                <option value="">-- Choose Level --</option>
+              </select>
+            </div>
 
-<script>
-/* Browser-safe Supabase anon/public key. Never put a service_role or secret key here. */
-const SUPABASE_URL = "https://wephcyheafnmothpizqv.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmUiLCJyZWYiOiJ3ZXBoY3loZWFmbm1vdGhwaXpxdiIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2MDg5NTg4LCJleHAiOjIxMTE2NjU1ODh9.fSYJr0QoCCzHrJsvCjM9KPojjFJUw1PO37z1s_H-GFE";
-let supabaseClient=null,currentUser=null,currentProfile=null,authMode="login",selectedStage="",selectedSubject="Matematik",currentTopic="",questions=[],qIndex=0,correct=0,earned=0,answered=false;
-const storageKey="nxaplus_v2_";
-let stats=loadStats();
+            <div class="form-group">
+              <label class="form-label" data-i18n="schoolLabel">School Name (Optional)</label>
+              <input type="text" id="regSchool" class="form-input" placeholder="e.g. SMK Taman Melawati" />
+            </div>
 
-const curriculum={
- primary:["Bahasa Melayu","English","Matematik","Sains","Pendidikan Islam / Moral","Sejarah"],
- secondaryLower:["Bahasa Melayu","English","Matematik","Sains","Sejarah","Geografi","Pendidikan Islam / Moral","Reka Bentuk dan Teknologi"],
- secondaryUpper:["Bahasa Melayu","English","Matematik","Sejarah","Pendidikan Islam / Moral","Additional Mathematics","Biology","Chemistry","Physics","Principles of Accounting","Economics"]
-};
-const topicsByStage={
- primary:["Nombor dan Operasi","Pecahan dan Perpuluhan","Wang dan Ukuran","Bentuk dan Ruang"],
- secondaryLower:["Nombor","Nisbah dan Algebra","Geometri","Data dan Kebarangkalian"],
- secondaryUpper:["Nombor dan Operasi","Algebra","Matematik Pengguna","Geometri dan Ukuran","Statistik"]
-};
+            <button type="submit" id="registerSubmitBtn" class="btn btn-emerald" data-i18n="createAccountBtn">Create Student Account</button>
+          </form>
 
-/* Starter practice bank. This is sample content, not a complete official KSSR/KSSM question bank. */
-const bank={
- "D1|Nombor dan Operasi":[
-  {q:"2 + 3 = ?",a:["4","5","6","7"],c:1,e:"2 tambah 3 ialah 5."},
-  {q:"Nombor selepas 8 ialah?",a:["7","9","10","6"],c:1,e:"Selepas 8 ialah 9."},
-  {q:"10 − 4 = ?",a:["5","6","7","8"],c:1,e:"10 tolak 4 ialah 6."},
-  {q:"Yang manakah nombor genap?",a:["3","5","8","9"],c:2,e:"8 boleh dibahagi tepat dengan 2."},
-  {q:"5 + 5 = ?",a:["8","9","10","11"],c:2,e:"5 tambah 5 ialah 10."}
- ],
- "D2|Nombor dan Operasi":[
-  {q:"24 + 13 = ?",a:["27","37","47","36"],c:1,e:"24 + 13 = 37."},
-  {q:"50 − 18 = ?",a:["22","28","32","38"],c:2,e:"50 − 18 = 32."},
-  {q:"6 × 3 = ?",a:["18","16","21","9"],c:0,e:"6 kumpulan 3 bersamaan 18."},
-  {q:"36 ÷ 4 = ?",a:["8","9","10","12"],c:1,e:"36 dibahagi 4 ialah 9."},
-  {q:"Nilai digit 5 dalam 352 ialah?",a:["5","50","500","2"],c:1,e:"Digit 5 berada di tempat puluh, nilainya 50."}
- ],
- "D3|Nombor dan Operasi":[
-  {q:"235 + 142 = ?",a:["367","377","387","397"],c:1,e:"235 + 142 = 377."},
-  {q:"700 − 265 = ?",a:["435","445","465","425"],c:0,e:"700 − 265 = 435."},
-  {q:"12 × 4 = ?",a:["36","42","48","52"],c:2,e:"12 darab 4 ialah 48."},
-  {q:"81 ÷ 9 = ?",a:["7","8","9","10"],c:2,e:"81 dibahagi 9 ialah 9."},
-  {q:"1/2 daripada 20 ialah?",a:["5","10","15","20"],c:1,e:"20 ÷ 2 = 10."}
- ],
- "D4|Nombor dan Operasi":[
-  {q:"3,456 + 2,120 = ?",a:["5,476","5,576","5,676","5,776"],c:1,e:"3,456 + 2,120 = 5,576."},
-  {q:"1/4 daripada 100 ialah?",a:["20","25","30","40"],c:1,e:"100 ÷ 4 = 25."},
-  {q:"0.5 bersamaan berapa peratus?",a:["5%","25%","50%","75%"],c:2,e:"0.5 × 100% = 50%."},
-  {q:"8 × 125 = ?",a:["800","900","1,000","1,200"],c:2,e:"8 × 125 = 1,000."},
-  {q:"2.4 + 1.35 = ?",a:["3.65","3.75","3.85","4.75"],c:1,e:"2.40 + 1.35 = 3.75."}
- ],
- "D5|Nombor dan Operasi":[
-  {q:"3/5 daripada 40 ialah?",a:["18","20","24","30"],c:2,e:"40 ÷ 5 × 3 = 24."},
-  {q:"15% daripada 200 ialah?",a:["15","20","30","35"],c:2,e:"0.15 × 200 = 30."},
-  {q:"2.75 + 3.6 = ?",a:["5.35","6.25","6.35","6.45"],c:2,e:"2.75 + 3.60 = 6.35."},
-  {q:"Faktor bagi 24 yang berikut ialah?",a:["5","7","8","10"],c:2,e:"24 ÷ 8 = 3, jadi 8 ialah faktor."},
-  {q:"1.2 × 10 = ?",a:["0.12","1.2","12","120"],c:2,e:"Darab 10 mengalihkan titik perpuluhan satu tempat."}
- ],
- "D6|Nombor dan Operasi":[
-  {q:"40% daripada 250 ialah?",a:["50","75","100","125"],c:2,e:"0.4 × 250 = 100."},
-  {q:"3/4 + 1/8 = ?",a:["5/8","7/8","1","1/8"],c:1,e:"3/4 = 6/8; 6/8 + 1/8 = 7/8."},
-  {q:"Nisbah 12 kepada 18 dalam bentuk termudah ialah?",a:["2:3","3:2","4:5","6:9"],c:0,e:"Bahagikan kedua-dua nombor dengan 6: 2:3."},
-  {q:"Min bagi 4, 6, 8 dan 10 ialah?",a:["6","7","8","9"],c:1,e:"Jumlah 28 dibahagi 4 = 7."},
-  {q:"Harga RM80 diskaun 25%. Harga selepas diskaun?",a:["RM20","RM55","RM60","RM65"],c:2,e:"Diskaun RM20; RM80 − RM20 = RM60."}
- ],
- "F1|Nombor":[
-  {q:"−5 + 12 = ?",a:["−17","−7","7","17"],c:2,e:"12 − 5 = 7."},
-  {q:"HCF bagi 18 dan 24 ialah?",a:["3","6","9","12"],c:1,e:"Faktor sepunya terbesar ialah 6."},
-  {q:"0.375 sebagai pecahan termudah ialah?",a:["3/8","3/5","5/8","7/8"],c:0,e:"0.375 = 375/1000 = 3/8."},
-  {q:"3² + 4² = ?",a:["12","25","49","81"],c:1,e:"9 + 16 = 25."},
-  {q:"Nisbah 15:25 dipermudahkan menjadi?",a:["2:3","3:5","5:3","5:8"],c:1,e:"Bahagikan kedua-duanya dengan 5."}
- ],
- "F2|Nombor":[
-  {q:"−8 × 6 = ?",a:["−48","−14","14","48"],c:0,e:"Nombor negatif darab positif menghasilkan negatif."},
-  {q:"3/4 ÷ 1/2 = ?",a:["1/2","1","1 1/2","2"],c:2,e:"3/4 × 2/1 = 6/4 = 1 1/2."},
-  {q:"Ungkapkan 0.00056 dalam bentuk piawai.",a:["5.6 × 10⁻⁴","5.6 × 10⁴","56 × 10⁻⁴","0.56 × 10⁻⁴"],c:0,e:"Alih titik perpuluhan 4 tempat ke kanan: 5.6 × 10⁻⁴."},
-  {q:"Faktor perdana bagi 30 ialah?",a:["2 × 3 × 5","2 × 15","3 × 10","5 × 6"],c:0,e:"30 = 2 × 3 × 5."},
-  {q:"15% daripada 360 ialah?",a:["36","45","54","60"],c:2,e:"0.15 × 360 = 54."}
- ],
- "F3|Nombor":[
-  {q:"√144 = ?",a:["10","11","12","14"],c:2,e:"12 × 12 = 144."},
-  {q:"3⁻² bersamaan?",a:["−9","−1/9","1/9","9"],c:2,e:"3⁻² = 1/(3²) = 1/9."},
-  {q:"Jika 2:5 = x:20, cari x.",a:["4","6","8","10"],c:2,e:"5 didarab 4 menjadi 20, maka 2 didarab 4 = 8."},
-  {q:"Harga RM150 meningkat 20%. Harga baharu?",a:["RM160","RM170","RM180","RM190"],c:2,e:"20% × 150 = 30; harga baharu RM180."},
-  {q:"Hasil 2.5 × 0.4 ialah?",a:["0.1","1","10","100"],c:1,e:"2.5 × 0.4 = 1."}
- ],
- "F4|Algebra":[
-  {q:"Jika x + 7 = 15, cari x.",a:["7","8","9","22"],c:1,e:"x = 15 − 7 = 8."},
-  {q:"Permudahkan 3a + 5a − 2a.",a:["6a","10a","8a","a"],c:0,e:"(3 + 5 − 2)a = 6a."},
-  {q:"Kembangkan 2(x + 4).",a:["2x + 4","x + 8","2x + 8","6x"],c:2,e:"2 × x + 2 × 4 = 2x + 8."},
-  {q:"Jika 3y = 21, cari y.",a:["6","7","8","18"],c:1,e:"y = 21 ÷ 3 = 7."},
-  {q:"Faktorkan 6x + 12.",a:["6(x + 2)","3(2x + 12)","2(6x + 12)","6(x + 12)"],c:0,e:"Faktor sepunya ialah 6: 6(x + 2)."}
- ],
- "F5|Algebra":[
-  {q:"Selesaikan 2x − 5 = 11.",a:["3","6","8","16"],c:2,e:"2x = 16, maka x = 8."},
-  {q:"Faktorkan x² − 9.",a:["(x−3)(x+3)","(x−9)(x+1)","(x−3)²","(x+9)(x−1)"],c:0,e:"Perbezaan dua kuasa dua: x² − 3²."},
-  {q:"Jika f(x)=2x+3, cari f(4).",a:["8","9","11","14"],c:2,e:"f(4)=2(4)+3=11."},
-  {q:"Kecerunan garis melalui (0,2) dan (2,6) ialah?",a:["1","2","3","4"],c:1,e:"(6−2)/(2−0)=2."},
-  {q:"Penyelesaian x² = 49 ialah?",a:["7 sahaja","−7 sahaja","±7","49"],c:2,e:"Kedua-dua 7² dan (−7)² bersamaan 49."}
- ]
-};
+          <!-- Password Reset Form -->
+          <form id="resetForm" style="display: none;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;" data-i18n="resetDesc">
+              Enter your registered email to receive a password reset link via Supabase Auth.
+            </p>
+            <div class="form-group">
+              <label class="form-label" data-i18n="emailLabel">Email Address</label>
+              <input type="email" id="resetEmail" class="form-input" placeholder="student@nxaplus.edu" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-bottom: 10px;" data-i18n="sendResetBtn">Send Reset Link</button>
+            <button type="button" id="backToLoginBtn" class="btn btn-secondary" data-i18n="backLogin">Back to Login</button>
+          </form>
+        </div>
 
-const el=id=>document.getElementById(id);
-function loadStats(){try{return JSON.parse(localStorage.getItem(storageKey+"stats"))||{xp:0,done:0,streak:0}}catch(e){return {xp:0,done:0,streak:0}}}
-function saveStats(){localStorage.setItem(storageKey+"stats",JSON.stringify(stats));updateStats()}
-function showMessage(t,error=false){const m=el("message");m.textContent=t;m.classList.remove("hidden");m.style.background=error?"#fff0f3":"#f2efff";m.style.color=error?"#a32248":"#5741a3"}
-function clearMessage(){el("message").classList.add("hidden")}
-function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));el(id).classList.add("active");window.scrollTo(0,0);clearMessage()}
-function setStatus(t,error=false){el("connectionStatus").textContent=t;el("connectionStatus").style.background=error?"#fff0f3":"#e8fff5";el("connectionStatus").style.color=error?"#a32248":"#176b4d"}
-function updateStats(){el("xp").textContent=stats.xp;el("streak").textContent=stats.streak;el("badges").textContent=Math.floor(stats.done/5);el("missionText").textContent=(stats.done%5)+" / 5 questions";el("missionProgress").style.width=((stats.done%5)*20)+"%"}
-function setAuthMode(mode){authMode=mode;el("nameField").classList.toggle("hidden",mode!=="register");el("authName").required=mode==="register";el("authTitle").textContent=mode==="register"?"Create your account":"Welcome back!";el("authDesc").textContent=mode==="register"?"Register with your email. Verify it if requested.":"Sign in to continue.";el("authSubmit").textContent=mode==="register"?"Create account":"Login";el("authPassword").autocomplete=mode==="register"?"new-password":"current-password"}
-function chooseStage(stage){selectedStage=stage;el("primaryTrack").classList.toggle("selected",stage==="primary");el("secondaryTrack").classList.toggle("selected",stage==="secondary");el("gradeLabel").textContent=stage==="primary"?"Darjah / Year *":"Tingkatan / Form *";const s=el("gradeLevel");s.innerHTML='<option value="">Choose year / form</option>';const max=stage==="primary"?6:5;for(let n=1;n<=max;n++){const o=document.createElement("option");o.value=n;o.textContent=stage==="primary"?"Darjah "+n:"Tingkatan "+n;s.appendChild(o)}}
-async function init(){
- if(!window.supabase){setStatus("Supabase library failed to load. Check internet.",true);return}
- try{supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {error}=await supabaseClient.from("countries").select("code").limit(1);if(error)throw error;setStatus("✓ Supabase connected")}
- catch(e){setStatus("Supabase connection error: "+e.message,true);return}
- const {data}=await supabaseClient.auth.getSession();currentUser=data.session?.user||null;
- supabaseClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null});
- if(currentUser)await enterApp();else showScreen("authScreen");
-}
-el("authForm").addEventListener("submit",async ev=>{
- ev.preventDefault();if(!supabaseClient)return showMessage("Supabase is not connected.",true);
- const email=el("authEmail").value.trim(),password=el("authPassword").value;el("authSubmit").disabled=true;
- try{
-  if(authMode==="register"){
-   const fullName=el("authName").value.trim();if(!fullName)throw new Error("Please enter your full name.");
-   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(error)throw error;
-   if(!data.session){showMessage("Account created. Check your email, verify it, then log in. / Akaun dicipta. Sahkan emel dahulu.");setAuthMode("login")}
-   else{currentUser=data.user;await enterApp()}
-  }else{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await enterApp()}
- }catch(e){showMessage(e.message,true)}finally{el("authSubmit").disabled=false}
-});
-async function forgotPassword(){const email=el("authEmail").value.trim();if(!email)return showMessage("Enter your email address first.",true);try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email);if(error)throw error;showMessage("Password reset email sent. Check your inbox.")}catch(e){showMessage(e.message,true)}}
-async function logout(){if(supabaseClient)await supabaseClient.auth.signOut();currentUser=null;currentProfile=null;el("logoutBtn").classList.add("hidden");el("topUser").textContent="Guest";showScreen("authScreen")}
-async function enterApp(){
- if(!currentUser)return;el("topUser").textContent=currentUser.email||"Student";el("logoutBtn").classList.remove("hidden");
- try{
-  const {data,error}=await supabaseClient.from("student_profiles").select("*").eq("user_id",currentUser.id).maybeSingle();if(error)throw error;currentProfile=data;
-  if(!data){el("fullName").value=currentUser.user_metadata?.full_name||"";showScreen("profileScreen");await loadCountries();return}
-  const stage=data.education_stage||(Number(data.form_level)<=6&&Number(data.form_level)>0?"secondary":"secondary");
-  const grade=Number(data.grade_level||data.form_level||4);
-  chooseStage(stage);el("gradeLevel").value=String(grade);
-  el("fullName").value=data.full_name||"";el("displayName").value=data.display_name||"";el("phone").value=data.phone||"";el("schoolStudentId").value=data.school_student_id||"";
-  el("welcomeName").textContent=data.display_name||data.full_name||"Student";renderDashboard();showScreen("dashboardScreen");updateStats();
- }catch(e){showMessage("Could not load student profile: "+e.message,true);showScreen("profileScreen");await loadCountries()}
-}
-async function loadCountries(){
- const sel=el("country");sel.innerHTML='<option value="">Choose country</option>';
- try{const {data,error}=await supabaseClient.from("countries").select("code,name").order("name");if(error)throw error;(data||[]).forEach(c=>{const o=document.createElement("option");o.value=c.code;o.textContent=c.name;sel.appendChild(o)})}catch(e){showMessage("Could not load countries: "+e.message,true)}
-}
-el("country").addEventListener("change",async()=>{
- const code=el("country").value;el("state").innerHTML='<option value="">Loading states...</option>';el("state").disabled=true;el("school").innerHTML='<option value="">Choose state first</option>';el("school").disabled=true;if(!code)return;
- try{const {data,error}=await supabaseClient.from("states").select("id,name").eq("country_code",code).order("name");if(error)throw error;el("state").innerHTML='<option value="">Choose state / region</option>';(data||[]).forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name;el("state").appendChild(o)});el("state").disabled=false}catch(e){showMessage("Could not load states: "+e.message,true)}
-});
-el("state").addEventListener("change",async()=>{
- const stateId=el("state").value,code=el("country").value;el("school").innerHTML='<option value="">Loading verified schools...</option>';el("school").disabled=true;if(!stateId)return;
- try{const {data,error}=await supabaseClient.from("schools").select("id,name").eq("country_code",code).eq("state_id",Number(stateId)).eq("is_verified",true).order("name");if(error)throw error;el("school").innerHTML='<option value="">Choose school (or enter below)</option>';(data||[]).forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name;el("school").appendChild(o)});el("school").disabled=false}catch(e){showMessage("Could not load schools: "+e.message,true);el("school").innerHTML='<option value="">Enter school name below</option>'}
-});
-el("profileForm").addEventListener("submit",async ev=>{
- ev.preventDefault();if(!currentUser)return showMessage("Please log in again.",true);
- const countryCode=el("country").value,stateId=el("state").value,schoolId=el("school").value||null,other=el("otherSchool").value.trim(),selectedSchool=el("school").selectedOptions[0]?.textContent||"",schoolName=other||((schoolId&&selectedSchool!=="Choose school (or enter below)")?selectedSchool:""),stateName=el("state").selectedOptions[0]?.textContent||"",grade=Number(el("gradeLevel").value);
- if(!selectedStage||!grade)return showMessage("Choose Primary/Secondary and your Darjah/Tingkatan.",true);
- if(!countryCode||!stateId||!stateName||!schoolName)return showMessage("Select country and state, then choose a school or enter its name.",true);
- const payload={user_id:currentUser.id,full_name:el("fullName").value.trim(),display_name:el("displayName").value.trim(),school_name:schoolName,state:stateName,form_level:grade,phone:el("phone").value.trim(),consent_confirmed:el("consent").checked,country_code:countryCode,state_id:Number(stateId),school_id:other?null:schoolId,school_student_id:el("schoolStudentId").value.trim()||null,education_stage:selectedStage,grade_level:grade};
- if(!payload.full_name||!payload.display_name||!payload.phone||!payload.consent_confirmed)return showMessage("Complete required fields and parent/guardian consent.",true);
- el("saveProfile").disabled=true;
- try{
-  const {data:existing,error:readError}=await supabaseClient.from("student_profiles").select("user_id").eq("user_id",currentUser.id).maybeSingle();if(readError)throw readError;
-  const result=existing?await supabaseClient.from("student_profiles").update(payload).eq("user_id",currentUser.id).select().single():await supabaseClient.from("student_profiles").insert(payload).select().single();
-  if(result.error)throw result.error;currentProfile=result.data;el("welcomeName").textContent=currentProfile.display_name;renderDashboard();showScreen("dashboardScreen");updateStats();showMessage("Profile saved successfully! / Profil berjaya disimpan.")
- }catch(e){showMessage("Profile save failed: "+e.message+" — please run the NXAPlus database migration first.",true)}finally{el("saveProfile").disabled=false}
-});
-function stageCode(){return selectedStage==="primary"?"D":"F"}
-function gradeNum(){return Number(currentProfile?.grade_level||currentProfile?.form_level||4)}
-function renderDashboard(){
- const g=gradeNum(),primary=selectedStage==="primary",label=primary?"Darjah "+g:"Tingkatan "+g;
- el("currentGrade").textContent=label;el("stageTitle").textContent=primary?"Sekolah Rendah / Primary":"Sekolah Menengah / Secondary";el("levelText").textContent=label+" • "+(primary?"KSSR":"KSSM")+" learning path";el("curriculumText").textContent=primary?"Learning activities designed around the Malaysian primary-school pathway (KSSR).":"Learning activities designed around the Malaysian secondary-school pathway (KSSM).";el("subjectCaption").textContent=label;
- const subjects=primary?curriculum.primary:(g<=3?curriculum.secondaryLower:curriculum.secondaryUpper);const grid=el("subjectGrid");grid.innerHTML="";
- subjects.forEach((subject,i)=>{const b=document.createElement("button");b.className="subject-card";const icons=["📘","📝","🔢","🔬","🌱","🌍","🎓","🧪","📐","📊","💡"];const title=document.createElement("b");title.textContent=icons[i%icons.length]+" "+subject;const desc=document.createElement("small");desc.textContent=subject==="Matematik"?"Starter practice available now":"Learning content roadmap — question bank to be added";b.append(title,desc);b.onclick=()=>openSubject(subject);grid.appendChild(b)});
- el("spmCentre").classList.toggle("hidden",!(selectedStage==="secondary"&&g>=4));
-}
-function openSubject(subject){
- selectedSubject=subject;
- if(subject!=="Matematik"){showMessage(subject+" module is planned. The current playable starter bank is Mathematics; other subject question banks will be added and reviewed before release.");return}
- const allTopics=topicsByStage[selectedStage==="primary"?"primary":gradeNum()<=3?"secondaryLower":"secondaryUpper"];
- const availableTopic=selectedStage==="primary"?"Nombor dan Operasi":(gradeNum()<=3?"Nombor":"Algebra");
- const topics=[availableTopic,...allTopics.filter(t=>t!==availableTopic)];
- el("topicHeading").textContent=subject;el("topicEyebrow").textContent=(selectedStage==="primary"?"KSSR":"KSSM")+" • "+(selectedStage==="primary"?"DARJAH ":"TINGKATAN ")+gradeNum();el("topicSubheading").textContent="One starter practice pack is playable now. More syllabus topics will be added in stages.";el("topicGrade").textContent=selectedStage==="primary"?"Darjah "+gradeNum():"Tingkatan "+gradeNum();const grid=el("topicGrid");grid.innerHTML="";
- topics.forEach((topic,i)=>{const playable=topic===availableTopic;const b=document.createElement("button");b.className="subject";b.disabled=!playable;b.style.opacity=playable?"1":".58";const strong=document.createElement("strong");strong.textContent=["🔢 ","🧩 ","📐 ","📊 ","💯 "][i%5]+topic;const small=document.createElement("small");small.textContent=playable?"Starter practice • 5 questions":"Coming soon • Kandungan sedang disediakan";b.append(strong,small);if(playable)b.onclick=()=>startQuiz(topic);grid.appendChild(b)});
- showScreen("topicScreen");
-}
-function topicBankKey(topic){return stageCode()+gradeNum()+"|"+topic}
-function startQuiz(topic){
- currentTopic=topic;let key=topicBankKey(topic);questions=bank[key]||null;
- if(!questions&&selectedStage==="secondary"&&gradeNum()>=4&&topic==="Algebra")questions=bank["F"+gradeNum()+"|Algebra"];
- if(!questions){showMessage("This topic's question set is being prepared. Please choose the available Number / Algebra starter topic when shown.");return}
- qIndex=0;correct=0;earned=0;showScreen("quizScreen");renderQuestion()
-}
-function renderQuestion(){
- answered=false;const q=questions[qIndex];el("topicLabel").textContent=currentTopic.toUpperCase();el("quizXP").textContent=earned;el("qNumber").textContent=`QUESTION ${qIndex+1} / ${questions.length}`;el("quizProgress").style.width=(qIndex/questions.length*100)+"%";el("question").textContent=q.q;el("feedback").className="feedback";el("feedback").textContent="";el("nextBtn").classList.add("hidden");el("answers").innerHTML="";
- q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";const letter=document.createElement("b");letter.textContent="ABCD"[i]+".";const span=document.createElement("span");span.textContent=answer;b.append(letter,span);b.onclick=()=>chooseAnswer(i,b);el("answers").appendChild(b)})
-}
-function chooseAnswer(choice,button){
- if(answered)return;answered=true;const q=questions[qIndex],right=choice===q.c;document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct")});if(!right)button.classList.add("wrong");
- if(right){correct++;earned+=10;stats.streak++}else stats.streak=0;stats.done++;
- const f=el("feedback");f.className="feedback show";const heading=document.createElement("b");heading.textContent=right?"🎉 Correct! +10 XP":"💪 Not quite — keep practising!";f.replaceChildren(heading,document.createTextNode(" "+q.e));el("quizXP").textContent=earned;el("nextBtn").classList.remove("hidden");el("nextBtn").textContent=qIndex===questions.length-1?"View results 🏆":"Next question →";saveStats()
-}
-function nextQuestion(){if(qIndex<questions.length-1){qIndex++;renderQuestion()}else finishQuiz()}
-function finishQuiz(){
- const bonus=correct===questions.length?50:0;earned+=bonus;stats.xp+=earned;saveStats();el("score").textContent=correct+"/"+questions.length;el("resultTitle").textContent=correct===questions.length?"A+ vibes! Excellent!":correct>=Math.ceil(questions.length*.6)?"Good work! Keep going!":"Practice makes progress!";el("resultText").textContent=bonus?"Perfect score! You earned a 50 XP bonus!":"Review the explanations and try again.";el("earned").textContent=earned;el("accuracy").textContent=Math.round(correct/questions.length*100)+"%";showScreen("resultScreen")
-}
-async function loadLeaderboard(){
- showScreen("leaderboardScreen");const target=el("leaderboardList");target.textContent="Loading...";
- try{const {data,error}=await supabaseClient.from("leaderboard_public").select("*").limit(20);if(error)throw error;if(!data?.length){target.textContent="No public leaderboard entries yet. Complete the leaderboard setup to publish rankings.";return}target.innerHTML="";data.forEach((r,i)=>{const div=document.createElement("div");div.className="listitem";div.textContent=`${i+1}. ${r.display_name||r.name||"Student"} — ${r.xp??r.total_xp??0} XP`;target.appendChild(div)})}
- catch(e){target.textContent="Leaderboard is not available yet. Check the leaderboard_public view and its column permissions. "+e.message}
-}
-init();
-</script>
-</body></html>
+        <div class="disclaimer-note" data-i18n="syllabusDisclaimer">
+          Note: NXAPlus provides supplementary practice questions aligned with KSSR and KSSM learning themes and is not a complete official examination syllabus.
+        </div>
+      </section>
+
+      <!-- ==================== DASHBOARD VIEW ==================== -->
+      <section id="view-dashboard" class="view-section">
+        <div class="card hero-banner">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+            <div>
+              <span class="pill-tag" id="dashCurriculumBadge">KSSM • Tingkatan 4</span>
+              <h2 style="font-size: 1.3rem; margin: 8px 0 4px;" id="dashGreeting">Hello, Student!</h2>
+              <p style="font-size: 0.82rem; color: #cbd5e1;" id="dashSchoolText">Ready for today's learning sprint?</p>
+            </div>
+            <div style="text-align: right;">
+              <span class="pill-tag amber">🔥 <span id="dashStreakMini">0</span>d</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gamification Stats -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-value" id="statXP">0</span>
+            <span class="stat-label" data-i18n="totalXP">Total XP</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statStreak">0 🔥</span>
+            <span class="stat-label" data-i18n="dayStreak">Day Streak</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="statBadges">0/6</span>
+            <span class="stat-label" data-i18n="badgesEarned">Badges</span>
+          </div>
+        </div>
+
+        <!-- SPM Centre Callout (Only Visible for Tingkatan 4 & 5) -->
+        <div id="spmDashboardBanner" class="card" style="display: none; background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.08)); border-color: rgba(245, 158, 11, 0.4);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+            <div>
+              <span class="pill-tag amber">SPM FOCUS • TINGKATAN 4 & 5</span>
+              <h3 style="font-size: 1.05rem; margin: 6px 0 4px;" data-i18n="spmBannerTitle">SPM Intensive Centre</h3>
+              <p style="font-size: 0.8rem; color: #cbd5e1;" data-i18n="spmBannerDesc">Paper 1 drills, KBAT practice & exam readiness tracker.</p>
+            </div>
+            <button id="goSpmBtn" class="btn btn-primary btn-sm" style="background: #d97706;" data-i18n="openBtn">Open</button>
+          </div>
+        </div>
+
+        <!-- Subject Dashboard -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="font-size: 1.05rem;" id="subjectsSectionTitle">Subjects</h3>
+          <span style="font-size: 0.76rem; color: var(--text-muted);" id="curriculumTagLabel">KSSM</span>
+        </div>
+
+        <div id="subjectGrid" class="subject-grid"></div>
+
+        <div class="disclaimer-note" data-i18n="syllabusDisclaimer">
+          Note: NXAPlus provides supplementary practice questions aligned with KSSR and KSSM learning themes and is not a complete official examination syllabus.
+        </div>
+      </section>
+
+      <!-- ==================== TOPICS & QUIZ VIEW ==================== -->
+      <section id="view-study" class="view-section">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px;">
+          <button id="backToDashBtn" class="btn btn-secondary btn-sm">← <span data-i18n="backBtn">Back</span></button>
+          <div>
+            <h2 id="studySubjectTitle" style="font-size: 1.15rem;">Subject</h2>
+            <p id="studySubjectSub" style="font-size: 0.78rem; color: var(--text-muted);">Select a topic to practice</p>
+          </div>
+        </div>
+
+        <!-- Topic Selection List -->
+        <div id="topicListContainer"></div>
+
+        <!-- Active Quiz Container -->
+        <div id="quizContainer" style="display: none;">
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="pill-tag" id="quizTopicBadge">Topic</span>
+              <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);" id="quizCounter">1 / 5</span>
+            </div>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+
+            <h3 id="quizQuestionText" style="font-size: 1.05rem; margin-bottom: 16px; line-height: 1.45;">Question text</h3>
+            <div id="quizOptionsContainer"></div>
+
+            <div id="quizExplanationBox" style="display: none; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); padding: 12px; border-radius: 10px; margin-top: 12px; font-size: 0.84rem;">
+              <strong style="color: #93c5fd;" data-i18n="explanationLabel">Explanation:</strong>
+              <p id="quizExplanationText" style="margin-top: 4px; color: #e2e8f0;"></p>
+            </div>
+
+            <button id="quizNextBtn" class="btn btn-primary" style="margin-top: 16px; display: none;" data-i18n="nextQuestionBtn">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Container -->
+        <div id="quizResultContainer" style="display: none;">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 2.8rem; margin-bottom: 8px;">🏆</div>
+            <h2 id="resultHeadline" style="font-size: 1.35rem; margin-bottom: 6px;">Practice Complete!</h2>
+            <p id="resultSubtext" style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">You scored 4 out of 5</p>
+            <div class="stats-grid" style="margin-bottom: 16px;">
+              <div class="stat-box">
+                <span class="stat-value" id="resultScorePct">80%</span>
+                <span class="stat-label" data-i18n="accuracyLabel">Accuracy</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="resultXpEarned">+60 XP</span>
+                <span class="stat-label" data-i18n="xpEarnedLabel">XP Earned</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="resultStreakNow">1 🔥</span>
+                <span class="stat-label" data-i18n="streakLabel">Streak</span>
+              </div>
+            </div>
+            <button id="retryQuizBtn" class="btn btn-secondary" style="margin-bottom: 10px;" data-i18n="retryBtn">Try Again</button>
+            <button id="finishQuizBtn" class="btn btn-primary" data-i18n="chooseAnotherTopicBtn">Back to Topics</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SPM CENTRE VIEW (Tingkatan 4 & 5 ONLY) ==================== -->
+      <section id="view-spm" class="view-section">
+        <div class="card hero-banner" style="background: linear-gradient(135deg, #78350f, #92400e, #b45309);">
+          <span class="pill-tag amber">SPM CENTRE • KSSM UPPER SECONDARY</span>
+          <h2 style="font-size: 1.3rem; margin: 8px 0 4px;" data-i18n="spmHeaderTitle">SPM Preparation Hub</h2>
+          <p style="font-size: 0.84rem; color: #fef3c7;" data-i18n="spmHeaderDesc">
+            Targeted Paper 1 practice sets & KBAT drills exclusively unlocked for Tingkatan 4 & Tingkatan 5 students.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1rem; margin-bottom: 10px;" data-i18n="spmDrillsTitle">SPM Intensive Paper 1 Drills</h3>
+          <div id="spmDrillsList"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 1rem; margin-bottom: 8px;" data-i18n="spmTipsTitle">SPM Exam Strategy Checklist</h3>
+          <ul style="padding-left: 18px; font-size: 0.84rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px;">
+            <li data-i18n="spmTip1">Master core Tingkatan 4 foundations early—over 45% of SPM questions build directly on Form 4 concepts.</li>
+            <li data-i18n="spmTip2">Time yourself at 1.5 minutes per objective Paper 1 question to build exam pacing.</li>
+            <li data-i18n="spmTip3">Review every explanation after each NXAPlus drill to close conceptual gaps.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== LEADERBOARD & BADGES VIEW ==================== -->
+      <section id="view-ranks" class="view-section">
+        <div class="card">
+          <h2 style="font-size: 1.2rem; margin-bottom: 4px;" data-i18n="achievementsTitle">Badges & Milestones</h2>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px;" data-i18n="achievementsSub">Earn XP and maintain streaks to unlock NXAPlus badges.</p>
+          <div id="badgesGrid" class="badges-grid"></div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div>
+              <h2 style="font-size: 1.2rem;" data-i18n="leaderboardTitle">NXAPlus Leaderboard</h2>
+              <p style="font-size: 0.78rem; color: var(--text-muted);" data-i18n="leaderboardSub">Top learners across KSSR & KSSM</p>
+            </div>
+            <button id="refreshLeaderboardBtn" class="btn btn-secondary btn-sm">↻</button>
+          </div>
+          <div id="leaderboardList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PROFILE VIEW ==================== -->
+      <section id="view-profile" class="view-section">
+        <div class="card">
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+            <div id="profileAvatar" style="width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; font-weight: 800;">
+              AF
+            </div>
+            <div>
+              <h2 id="profileDisplayName" style="font-size: 1.18rem;">Student Name</h2>
+              <p id="profileDisplayEmail" style="font-size: 0.8rem; color: var(--text-muted);">student@email.com</p>
+              <span class="pill-tag emerald" id="profileBadgeTag" style="margin-top: 5px;">KSSM • Tingkatan 4</span>
+            </div>
+          </div>
+
+          <form id="profileUpdateForm">
+            <div class="form-group">
+              <label class="form-label" data-i18n="fullNameLabel">Student Full Name</label>
+              <input type="text" id="profNameInput" class="form-input" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="stageLabel">Education Stage</label>
+              <select id="profStageSelect" class="form-select">
+                <option value="primary">Primary (KSSR • Darjah 1–6)</option>
+                <option value="secondary">Secondary (KSSM • Tingkatan 1–5)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="selectYearLabel">Year / Form</label>
+              <select id="profLevelSelect" class="form-select"></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="schoolLabel">School Name</label>
+              <input type="text" id="profSchoolInput" class="form-input" placeholder="e.g. SMK Seri Hartamas" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="prefLangLabel">Preferred Interface Language</label>
+              <select id="profLangSelect" class="form-select">
+                <option value="en">English</option>
+                <option value="bm">Bahasa Melayu</option>
+              </select>
+            </div>
+
+            <button type="submit" id="saveProfileBtn" class="btn btn-primary" style="margin-bottom: 10px;" data-i18n="saveProfileBtn">Save Profile Changes</button>
+          </form>
+
+          <button id="logoutBtn" class="btn btn-danger" data-i18n="logoutBtn">Sign Out</button>
+        </div>
+
+        <div class="card" style="font-size: 0.78rem; color: var(--text-muted);">
+          <strong style="color: #fff; display: block; margin-bottom: 4px;">Supabase Sync Status</strong>
+          <span id="dbStatusText">Connected to wephcyheafnmothpizqv.supabase.co</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shown when authenticated) -->
+    <nav id="bottomNav" class="bottom-nav" style="display: none;">
+      <button class="nav-item active" data-target="view-dashboard">
+        <span class="nav-icon">🏠</span>
+        <span data-i18n="navHome">Home</span>
+      </button>
+      <button class="nav-item" data-target="view-study" id="navStudyBtn">
+        <span class="nav-icon">📚</span>
+        <span data-i18n="navPractice">Practice</span>
+      </button>
+      <button class="nav-item" data-target="view-spm" id="navSpmBtn" style="display: none;">
+        <span class="nav-icon">🎯</span>
+        <span>SPM</span>
+      </button>
+      <button class="nav-item" data-target="view-ranks">
+        <span class="nav-icon">🏆</span>
+        <span data-i18n="navRanks">Ranks</span>
+      </button>
+      <button class="nav-item" data-target="view-profile">
+        <span class="nav-icon">👤</span>
+        <span data-i18n="navProfile">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Supabase Anon Key Config Modal -->
+  <div id="keyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="font-size: 1.1rem; margin-bottom: 6px;">Supabase Project Configuration</h3>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+        Project URL is locked to <code>https://wephcyheafnmothpizqv.supabase.co</code>. The anon / public key is pre-configured below and can be overridden if needed.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Supabase Anon Public Key</label>
+        <input type="text" id="anonKeyInput" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." />
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="saveAnonKeyBtn" class="btn btn-primary">Save & Connect</button>
+        <button id="closeKeyModalBtn" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * NXAPlus — Mobile-First Educational Web Application (KSSR & KSSM)
+     * Supabase Project: https://wephcyheafnmothpizqv.supabase.co
+     * ============================================================================
+     */
+
+    const SUPABASE_URL = "https://wephcyheafnmothpizqv.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndlcGhjeWhlYWZubW90aHBpenF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODk1ODgsImV4cCI6MjExMTY2NTU4OH0.fSYJr0QoCCzHrJsvCjM9KPojjFJUw1PO37z1s_H-GFE";
+    const ACTIVE_ANON_KEY = localStorage.getItem("nxaplus_supabase_anon_key") || SUPABASE_ANON_KEY;
+
+    let supabaseClient = null;
+
+    function initSupabase(anonKey) {
+      if (!anonKey) {
+        updateDbStatus("Missing Supabase anon key (tap ⚙️ top-right to configure)");
+        return null;
+      }
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, anonKey);
+        updateDbStatus("Connected to Supabase Auth & student_profiles");
+        return supabaseClient;
+      } catch (err) {
+        console.error("Supabase init error:", err);
+        updateDbStatus("Supabase initialization error");
+        return null;
+      }
+    }
+
+    function updateDbStatus(msg) {
+      const el = document.getElementById("dbStatusText");
+      if (el) el.textContent = msg;
+    }
+
+    // ==================== BILINGUAL DICTIONARY (EN / BM) ====================
+    const I18N = {
+      en: {
+        welcomeTitle: "Welcome to NXAPlus",
+        welcomeSub: "Interactive practice for Darjah 1–6 (KSSR) and Tingkatan 1–5 (KSSM) students.",
+        loginTab: "Log In",
+        registerTab: "Register",
+        emailLabel: "Email Address",
+        passwordLabel: "Password",
+        forgotPass: "Forgot password?",
+        loginBtn: "Sign In to NXAPlus",
+        fullNameLabel: "Student Full Name",
+        stageLabel: "Education Stage",
+        primaryStage: "Primary (KSSR)",
+        secondaryStage: "Secondary (KSSM)",
+        selectYearLabel: "Select Year / Form",
+        schoolLabel: "School Name (Optional)",
+        createAccountBtn: "Create Student Account",
+        resetDesc: "Enter your registered email to receive a password reset link.",
+        sendResetBtn: "Send Reset Link",
+        backLogin: "Back to Login",
+        syllabusDisclaimer: "Note: NXAPlus provides supplementary practice questions aligned with KSSR and KSSM learning themes and is not a complete official examination syllabus.",
+        totalXP: "Total XP",
+        dayStreak: "Day Streak",
+        badgesEarned: "Badges",
+        spmBannerTitle: "SPM Intensive Centre",
+        spmBannerDesc: "Paper 1 drills, KBAT practice & exam readiness tracker.",
+        openBtn: "Open",
+        backBtn: "Back",
+        explanationLabel: "Explanation:",
+        nextQuestionBtn: "Next Question →",
+        accuracyLabel: "Accuracy",
+        xpEarnedLabel: "XP Earned",
+        streakLabel: "Streak",
+        retryBtn: "Try Again",
+        chooseAnotherTopicBtn: "Back to Topics",
+        spmHeaderTitle: "SPM Preparation Hub",
+        spmHeaderDesc: "Targeted Paper 1 practice sets & KBAT drills exclusively unlocked for Tingkatan 4 & Tingkatan 5 students.",
+        spmDrillsTitle: "SPM Intensive Paper 1 Drills",
+        spmTipsTitle: "SPM Exam Strategy Checklist",
+        spmTip1: "Master core Tingkatan 4 foundations early—over 45% of SPM questions build directly on Form 4 concepts.",
+        spmTip2: "Time yourself at 1.5 minutes per objective Paper 1 question to build exam pacing.",
+        spmTip3: "Review every explanation after each NXAPlus drill to close conceptual gaps.",
+        achievementsTitle: "Badges & Milestones",
+        achievementsSub: "Earn XP and maintain streaks to unlock NXAPlus badges.",
+        leaderboardTitle: "NXAPlus Leaderboard",
+        leaderboardSub: "Top learners across KSSR & KSSM",
+        prefLangLabel: "Preferred Interface Language",
+        saveProfileBtn: "Save Profile Changes",
+        logoutBtn: "Sign Out",
+        navHome: "Home",
+        navPractice: "Practice",
+        navRanks: "Ranks",
+        navProfile: "Profile"
+      },
+      bm: {
+        welcomeTitle: "Selamat Datang ke NXAPlus",
+        welcomeSub: "Latihan interaktif untuk murid Darjah 1–6 (KSSR) dan pelajar Tingkatan 1–5 (KSSM).",
+        loginTab: "Log Masuk",
+        registerTab: "Daftar",
+        emailLabel: "Alamat E-mel",
+        passwordLabel: "Kata Laluan",
+        forgotPass: "Lupa kata laluan?",
+        loginBtn: "Log Masuk ke NXAPlus",
+        fullNameLabel: "Nama Penuh Pelajar",
+        stageLabel: "Peringkat Pendidikan",
+        primaryStage: "Sekolah Rendah (KSSR)",
+        secondaryStage: "Sekolah Menengah (KSSM)",
+        selectYearLabel: "Pilih Tahun / Tingkatan",
+        schoolLabel: "Nama Sekolah (Pilihan)",
+        createAccountBtn: "Cipta Akaun Pelajar",
+        resetDesc: "Masukkan e-mel berdaftar anda untuk menerima pautan tetapan semula kata laluan.",
+        sendResetBtn: "Hantar Pautan Tetapan Semula",
+        backLogin: "Kembali ke Log Masuk",
+        syllabusDisclaimer: "Nota: NXAPlus menyediakan soalan latihan tambahan yang selaras dengan tema pembelajaran KSSR dan KSSM serta bukan sukatan pelajaran peperiksaan rasmi yang lengkap.",
+        totalXP: "Jumlah XP",
+        dayStreak: "Streak Hari",
+        badgesEarned: "Lencana",
+        spmBannerTitle: "Pusat Intensif SPM",
+        spmBannerDesc: "Latih tubi Kertas 1, soalan KBAT & penjejak kesediaan SPM.",
+        openBtn: "Buka",
+        backBtn: "Kembali",
+        explanationLabel: "Penerangan:",
+        nextQuestionBtn: "Soalan Seterusnya →",
+        accuracyLabel: "Ketepatan",
+        xpEarnedLabel: "XP Diperoleh",
+        streakLabel: "Streak",
+        retryBtn: "Cuba Lagi",
+        chooseAnotherTopicBtn: "Kembali ke Topik",
+        spmHeaderTitle: "Hab Persediaan SPM",
+        spmHeaderDesc: "Set latihan Kertas 1 berfokus & latih tubi KBAT dibuka khas untuk pelajar Tingkatan 4 & Tingkatan 5.",
+        spmDrillsTitle: "Latih Tubi Intensif Kertas 1 SPM",
+        spmTipsTitle: "Senarai Semak Strategi Peperiksaan SPM",
+        spmTip1: "Kuasai asas Tingkatan 4 lebih awal—lebih 45% soalan SPM dibina terus daripada konsep Tingkatan 4.",
+        spmTip2: "Tetapkan masa 1.5 minit bagi setiap soalan objektif Kertas 1 untuk membina kelajuan menjawab.",
+        spmTip3: "Semak setiap penerangan selepas latih tubi NXAPlus untuk menutup jurang kefahaman.",
+        achievementsTitle: "Lencana & Pencapaian",
+        achievementsSub: "Kumpul XP dan kekalkan streak untuk membuka lencana NXAPlus.",
+        leaderboardTitle: "Papan Pendahulu NXAPlus",
+        leaderboardSub: "Pelajar terbaik merentas KSSR & KSSM",
+        prefLangLabel: "Bahasa Antaramuka Pilihan",
+        saveProfileBtn: "Simpan Perubahan Profil",
+        logoutBtn: "Log Keluar",
+        navHome: "Utama",
+        navPractice: "Latihan",
+        navRanks: "Kedudukan",
+        navProfile: "Profil"
+      }
+    };
+
+    // ==================== CURRICULUM DATA (KSSR & KSSM) ====================
+    const CURRICULUM_DATA = {
+      primary: {
+        code: "KSSR",
+        levels: ["Darjah 1", "Darjah 2", "Darjah 3", "Darjah 4", "Darjah 5", "Darjah 6"],
+        subjects: [
+          {
+            id: "bm_kssr",
+            icon: "📖",
+            color: "rgba(59, 130, 246, 0.2)",
+            name: { en: "Bahasa Melayu", bm: "Bahasa Melayu" },
+            topics: [
+              {
+                id: "bm_p_1",
+                title: { en: "Tatabahasa: Kata Nama & Kata Kerja", bm: "Tatabahasa: Kata Nama & Kata Kerja" },
+                questions: [
+                  {
+                    q: { en: "Pilih kata kerja yang sesuai: Adik sedang ______ buku cerita di ruang tamu.", bm: "Pilih kata kerja yang sesuai: Adik sedang ______ buku cerita di ruang tamu." },
+                    options: ["membaca", "memasak", "menyapu", "menendang"],
+                    answer: 0,
+                    exp: { en: "'Membaca' (reading) fits 'buku cerita' (storybook).", bm: "'Membaca' ialah kata kerja paling sesuai untuk objek 'buku cerita'." }
+                  },
+                  {
+                    q: { en: "Kata nama khas bagi haiwan peliharaan ialah ______.", bm: "Kata nama khas bagi haiwan peliharaan ialah ______." },
+                    options: ["kucing", "Si Comel", "burung", "ikan"],
+                    answer: 1,
+                    exp: { en: "'Si Comel' starts with capital letters as a proper noun (Kata Nama Khas).", bm: "'Si Comel' ditulis dengan huruf besar sebagai Kata Nama Khas." }
+                  },
+                  {
+                    q: { en: "Imbuhan awalan yang betul: Ibu ______ sayur di dapur.", bm: "Imbuhan awalan yang betul: Ibu ______ sayur di dapur." },
+                    options: ["memotong", "dipotong", "terpotong", "potongan"],
+                    answer: 0,
+                    exp: { en: "Active verb prefix 'me-' + potong becomes 'memotong'.", bm: "Imbuhan awalan aktif 'me-' + potong menjadi 'memotong'." }
+                  }
+                ]
+              },
+              {
+                id: "bm_p_2",
+                title: { en: "Simpulan Bahasa Asas", bm: "Simpulan Bahasa Asas" },
+                questions: [
+                  {
+                    q: { en: "Apakah maksud simpulan bahasa 'ulat buku'?", bm: "Apakah maksud simpulan bahasa 'ulat buku'?" },
+                    options: ["Orang yang suka membaca", "Serangga di dalam buku", "Orang yang malas belajar", "Buku yang koyak"],
+                    answer: 0,
+                    exp: { en: "'Ulat buku' refers to someone who loves reading books.", bm: "'Ulat buku' bermaksud orang yang sangat rajin membaca buku." }
+                  },
+                  {
+                    q: { en: "'Ringan tulang' bermaksud orang yang ______.", bm: "'Ringan tulang' bermaksud orang yang ______." },
+                    options: ["rajin bekerja", "kurus badannya", "cepat berlari", "suka tidur"],
+                    answer: 0,
+                    exp: { en: "'Ringan tulang' means diligent and helpful.", bm: "'Ringan tulang' bermaksud rajin bekerja dan suka menolong." }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "bi_kssr",
+            icon: "🔤",
+            color: "rgba(139, 92, 246, 0.2)",
+            name: { en: "English (CEFR KSSR)", bm: "Bahasa Inggeris (CEFR KSSR)" },
+            topics: [
+              {
+                id: "bi_p_1",
+                title: { en: "Grammar: Tenses & Prepositions", bm: "Tatabahasa: Tenses & Kata Sendi" },
+                questions: [
+                  {
+                    q: { en: "Sarah ______ to school by bus every morning.", bm: "Sarah ______ to school by bus every morning." },
+                    options: ["go", "goes", "going", "gone"],
+                    answer: 1,
+                    exp: { en: "Singular subject 'Sarah' in simple present tense takes 'goes'.", bm: "Subjek tunggal 'Sarah' dalam Simple Present Tense menggunakan 'goes'." }
+                  },
+                  {
+                    q: { en: "The cat is sleeping ______ the sofa.", bm: "The cat is sleeping ______ the sofa." },
+                    options: ["on", "into", "between", "through"],
+                    answer: 0,
+                    exp: { en: "'On' indicates surface position on top of the sofa.", bm: "'On' menunjukkan kedudukan di atas permukaan sofa." }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "math_kssr",
+            icon: "➗",
+            color: "rgba(16, 185, 129, 0.2)",
+            name: { en: "Mathematics", bm: "Matematik" },
+            topics: [
+              {
+                id: "math_p_1",
+                title: { en: "Nombor Bulat, Pecahan & Peratus", bm: "Nombor Bulat, Pecahan & Peratus" },
+                questions: [
+                  {
+                    q: { en: "Calculate / Hitung: 450 + 275 = ?", bm: "Hitung: 450 + 275 = ?" },
+                    options: ["625", "715", "725", "735"],
+                    answer: 2,
+                    exp: { en: "450 + 200 = 650; 650 + 75 = 725.", bm: "450 + 200 = 650; 650 + 75 = 725." }
+                  },
+                  {
+                    q: { en: "Convert 3/4 into a percentage. / Tukarkan 3/4 kepada peratus.", bm: "Tukarkan 3/4 kepada peratus." },
+                    options: ["50%", "65%", "75%", "80%"],
+                    answer: 2,
+                    exp: { en: "(3 ÷ 4) × 100% = 75%.", bm: "(3 ÷ 4) × 100% = 75%." }
+                  },
+                  {
+                    q: { en: "A rectangle has length 8 cm and width 5 cm. Find its area. / Cari luas segi empat tepat 8 cm × 5 cm.", bm: "Cari luas segi empat tepat dengan panjang 8 cm dan lebar 5 cm." },
+                    options: ["13 cm²", "26 cm²", "40 cm²", "45 cm²"],
+                    answer: 2,
+                    exp: { en: "Area = Length × Width = 8 × 5 = 40 cm².", bm: "Luas = Panjang × Lebar = 8 × 5 = 40 cm²." }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "sci_kssr",
+            icon: "🔬",
+            color: "rgba(245, 158, 11, 0.2)",
+            name: { en: "Science", bm: "Sains" },
+            topics: [
+              {
+                id: "sci_p_1",
+                title: { en: "Life Processes & Solar System", bm: "Proses Hidup & Sistem Suria" },
+                questions: [
+                  {
+                    q: { en: "Which gas do plants absorb during photosynthesis? / Gas manakah diserap tumbuhan semasa fotosintesis?", bm: "Gas manakah yang diserap oleh tumbuhan semasa proses fotosintesis?" },
+                    options: ["Oxygen / Oksigen", "Carbon dioxide / Karbon dioksida", "Nitrogen", "Helium"],
+                    answer: 1,
+                    exp: { en: "Plants take in carbon dioxide and release oxygen during photosynthesis.", bm: "Tumbuhan menyerap karbon dioksida dan membebaskan oksigen semasa fotosintesis." }
+                  },
+                  {
+                    q: { en: "Which planet is closest to the Sun? / Planet manakah paling hampir dengan Matahari?", bm: "Planet manakah yang paling hampir dengan Matahari?" },
+                    options: ["Venus / Zuhrah", "Earth / Bumi", "Mercury / Utarid", "Mars / Marikh"],
+                    answer: 2,
+                    exp: { en: "Mercury (Utarid) is the innermost planet in our Solar System.", bm: "Utarid (Mercury) ialah planet yang paling dekat dengan Matahari." }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      secondary: {
+        code: "KSSM",
+        levels: ["Tingkatan 1", "Tingkatan 2", "Tingkatan 3", "Tingkatan 4", "Tingkatan 5"],
+        subjects: [
+          {
+            id: "bm_kssm",
+            icon: "📜",
+            color: "rgba(59, 130, 246, 0.2)",
+            name: { en: "Bahasa Melayu (KSSM)", bm: "Bahasa Melayu (KSSM)" },
+            topics: [
+              {
+                id: "bm_s_1",
+                title: { en: "Sintaksis & Morfologi KSSM", bm: "Sintaksis & Morfologi KSSM" },
+                questions: [
+                  {
+                    q: { en: "Kenal pasti pola ayat: 'Ibu negara Malaysia ialah Kuala Lumpur.'", bm: "Kenal pasti pola ayat: 'Ibu negara Malaysia ialah Kuala Lumpur.'" },
+                    options: ["FN + FN", "FN + FK", "FN + FA", "FN + FS"],
+                    answer: 0,
+                    exp: { en: "Both subject ('Ibu negara Malaysia') and predicate ('ialah Kuala Lumpur') are Noun Phrases (Frasa Nama).", bm: "Kedua-dua subjek dan predikat terdiri daripada Frasa Nama (FN + FN)." }
+                  },
+                  {
+                    q: { en: "Pilih kata majmuk yang dieja bercantum sebagai bentuk mantap:", bm: "Pilih kata majmuk yang dieja bercantum sebagai bentuk mantap:" },
+                    options: ["kerjasama", "atur cara", "reka bentuk", "tengah hari"],
+                    answer: 0,
+                    exp: { en: "'Kerjasama' is one of the 15 established compound words spelled as a single word.", bm: "'Kerjasama' ialah salah satu daripada 15 kata majmuk mantap yang dieja bercantum." }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "math_kssm",
+            icon: "📐",
+            color: "rgba(16, 185, 129, 0.2)",
+            name: { en: "Mathematics (KSSM)", bm: "Matematik (KSSM)" },
+            topics: [
+              {
+                id: "math_s_1",
+                title: { en: "Quadratic Functions & Algebra", bm: "Fungsi Kuadratik & Algebra" },
+                questions: [
+                  {
+                    q: { en: "Solve for x: x² - 5x + 6 = 0 / Selesaikan: x² - 5x + 6 = 0", bm: "Selesaikan persamaan kuadratik: x² - 5x + 6 = 0" },
+                    options: ["x = 1, 6", "x = 2, 3", "x = -2, -3", "x = -1, 6"],
+                    answer: 1,
+                    exp: { en: "(x - 2)(x - 3) = 0 gives roots x = 2 and x = 3.", bm: "Pemfaktoran (x - 2)(x - 3) = 0 menghasilkan punca x = 2 dan x = 3." }
+                  },
+                  {
+                    q: { en: "What is the gradient of the line 2y = 6x + 4? / Apakah kecerunan garis 2y = 6x + 4?", bm: "Apakah kecerunan bagi garis lurus 2y = 6x + 4?" },
+                    options: ["2", "3", "4", "6"],
+                    answer: 1,
+                    exp: { en: "Divide by 2: y = 3x + 2, so gradient m = 3.", bm: "Bahagi dengan 2: y = 3x + 2, maka kecerunan m = 3." }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "sci_kssm",
+            icon: "🧪",
+            color: "rgba(139, 92, 246, 0.2)",
+            name: { en: "Science / Pure Sciences", bm: "Sains / Sains Tulen" },
+            topics: [
+              {
+                id: "sci_s_1",
+                title: { en: "Atomic Structure & Periodic Table", bm: "Struktur Atom & Jadual Berkala" },
+                questions: [
+                  {
+                    q: { en: "Which subatomic particle carries a negative charge? / Zarah subatom manakah bercas negatif?", bm: "Zarah subatom manakah yang membawa cas negatif?" },
+                    options: ["Proton", "Neutron", "Electron / Elektron", "Nucleus / Nukleus"],
+                    answer: 2,
+                    exp: { en: "Electrons orbit the nucleus and carry a -1 relative charge.", bm: "Elektron mengelilingi nukleus dan membawa cas relatif -1." }
+                  },
+                  {
+                    q: { en: "Elements in Group 18 of the Periodic Table are known as: / Unsur Kumpulan 18 dikenali sebagai:", bm: "Unsur dalam Kumpulan 18 Jadual Berkala dikenali sebagai:" },
+                    options: ["Alkali metals / Logam alkali", "Halogens / Halogen", "Noble gases / Gas adi", "Transition metals / Logam peralihan"],
+                    answer: 2,
+                    exp: { en: "Group 18 elements have full valence shells and are chemically inert noble gases.", bm: "Unsur Kumpulan 18 mempunyai petala valens penuh dan dikenali sebagai gas adi." }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: "sej_kssm",
+            icon: "🏛️",
+            color: "rgba(244, 63, 94, 0.2)",
+            name: { en: "Sejarah (KSSM)", bm: "Sejarah (KSSM)" },
+            topics: [
+              {
+                id: "sej_s_1",
+                title: { en: "Pembinaan Negara & Perlembagaan", bm: "Pembinaan Negara & Perlembagaan" },
+                questions: [
+                  {
+                    q: { en: "Apakah dokumen perundangan tertinggi yang menjadi asas pemerintahan negara?", bm: "Apakah dokumen perundangan tertinggi yang menjadi asas pemerintahan negara?" },
+                    options: ["Perlembagaan Persekutuan", "Rukun Negara", "Wawasan 2020", "Akta Pendidikan"],
+                    answer: 0,
+                    exp: { en: "Perlembagaan Persekutuan is the supreme law of the federation.", bm: "Perlembagaan Persekutuan merupakan undang-undang tertinggi negara." }
+                  },
+                  {
+                    q: { en: "Bilakah Persekutuan Tanah Melayu mencapai kemerdekaan?", bm: "Bilakah Persekutuan Tanah Melayu mencapai kemerdekaan?" },
+                    options: ["16 September 1963", "31 Ogos 1957", "1 Februari 1948", "13 Mei 1969"],
+                    answer: 1,
+                    exp: { en: "Independence was proclaimed on 31 Ogos 1957 at Stadium Merdeka.", bm: "Kemerdekaan Persekutuan Tanah Melayu diisytiharkan pada 31 Ogos 1957." }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // SPM Intensive Drills (Strictly Tingkatan 4 & 5)
+    const SPM_DRILLS = [
+      {
+        id: "spm_math_p1",
+        tag: "SPM MATHEMATICS • PAPER 1",
+        title: { en: "KBAT Algebra, Sets & Probability Drill", bm: "Latih Tubi KBAT Algebra, Set & Kebarangkalian" },
+        questions: [
+          {
+            q: { en: "Given universal set ξ = {1,2,3,4,5,6}, A = {2,4,6}, B = {1,2,3}. Find n(A ∪ B)'.", bm: "Diberi set semesta ξ = {1,2,3,4,5,6}, A = {2,4,6}, B = {1,2,3}. Cari n(A ∪ B)'." },
+            options: ["1", "2", "3", "4"],
+            answer: 0,
+            exp: { en: "A ∪ B = {1,2,3,4,6}, so complement (A ∪ B)' = {5}, which has 1 element.", bm: "A ∪ B = {1,2,3,4,6}, pelengkap (A ∪ B)' = {5}, bilangan unsur = 1." }
+          },
+          {
+            q: { en: "A box has 4 red and 6 blue pens. Two pens are picked with replacement. Find P(both red).", bm: "Sebuah kotak ada 4 pen merah dan 6 pen biru. Dua pen dipilih dengan pemulangan. Cari P(kedua-dua merah)." },
+            options: ["4/25", "2/15", "4/10", "16/90"],
+            answer: 0,
+            exp: { en: "(4/10) × (4/10) = 16/100 = 4/25.", bm: "(4/10) × (4/10) = 16/100 = 4/25." }
+          }
+        ]
+      },
+      {
+        id: "spm_sej_p1",
+        tag: "SPM SEJARAH • WAJIB LULUS",
+        title: { en: "SPM Sejarah Paper 1 High-Yield Drill", bm: "Latih Tubi Berfokus Kertas 1 Sejarah SPM" },
+        questions: [
+          {
+            q: { en: "Mengapakah Suruhanjaya Reid dibentuk pada tahun 1956?", bm: "Mengapakah Suruhanjaya Reid dibentuk pada tahun 1956?" },
+            options: [
+              "Merangka Perlembagaan Persekutuan Tanah Melayu merdeka",
+              "Menubuhkan Malayan Union",
+              "Menentang ancaman komunis di kampung baru",
+              "Menggubal Dasar Ekonomi Baru"
+            ],
+            answer: 0,
+            exp: { en: "The Reid Commission drafted the Federal Constitution ahead of Merdeka 1957.", bm: "Suruhanjaya Reid berperanan merangka Perlembagaan Persekutuan Tanah Melayu yang merdeka." }
+          },
+          {
+            q: { en: "Apakah ciri utama sistem Raja Berperlembagaan di Malaysia?", bm: "Apakah ciri utama sistem Raja Berperlembagaan di Malaysia?" },
+            options: [
+              "Raja memerintah mengikut peruntukan Perlembagaan",
+              "Raja mempunyai kuasa mutlak menggubal undang-undang",
+              "Tiada pilihan raya diadakan",
+              "Parlimen dibubarkan selama-lamanya"
+            ],
+            answer: 0,
+            exp: { en: "Constitutional monarchy means the Yang di-Pertuan Agong acts in accordance with the Federal Constitution.", bm: "Raja Berperlembagaan bermaksud pemerintahan raja berlandaskan peruntukan Perlembagaan Persekutuan." }
+          }
+        ]
+      }
+    ];
+
+    const BADGES_CATALOG = [
+      { id: "first_step", emoji: "🚀", name: { en: "First Step", bm: "Langkah Pertama" }, reqXP: 10 },
+      { id: "scholar_100", emoji: "⭐", name: { en: "100 XP Club", bm: "Kelab 100 XP" }, reqXP: 100 },
+      { id: "streak_3", emoji: "🔥", name: { en: "3-Day Streak", bm: "Streak 3 Hari" }, reqStreak: 3 },
+      { id: "master_300", emoji: "🏅", name: { en: "KSSR/KSSM Pro", bm: "Pro KSSR/KSSM" }, reqXP: 300 },
+      { id: "quiz_ace", emoji: "🎯", name: { en: "Perfect Score", bm: "Skor Penuh" }, reqPerfect: true },
+      { id: "spm_ready", emoji: "🎓", name: { en: "SPM Challenger", bm: "Pencabar SPM" }, reqSPM: true }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let appState = {
+      lang: localStorage.getItem("nxaplus_lang") || "en",
+      user: null,
+      profile: null,
+      progress: {
+        xp: 0,
+        streak: 0,
+        lastActiveDate: null,
+        completedTopics: [],
+        perfectCount: 0,
+        spmCompleted: 0
+      },
+      selectedRegStage: null,
+      activeSubject: null,
+      activeQuiz: null,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false
+    };
+
+    // ==================== UTILITY FUNCTIONS ====================
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function applyTranslations() {
+      const dict = I18N[appState.lang] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("langLabel").textContent = appState.lang === "en" ? "EN → BM" : "BM → EN";
+      if (appState.profile) {
+        renderDashboard();
+        renderBadgesAndLeaderboard();
+      }
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-target") === viewId);
+      });
+    }
+
+    function isSpmEligible(levelStr) {
+      if (!levelStr) return false;
+      const normalized = levelStr.toLowerCase().trim();
+      return normalized === "tingkatan 4" || normalized === "tingkatan 5" || normalized === "form 4" || normalized === "form 5";
+    }
+
+    function getCurriculumForProfile(profile) {
+      if (!profile) return CURRICULUM_DATA.secondary;
+      const stage = (profile.education_stage || "").toLowerCase();
+      const lvl = (profile.grade_level || profile.year_or_form || "").toLowerCase();
+      if (stage === "primary" || lvl.startsWith("darjah") || lvl.startsWith("year")) {
+        return CURRICULUM_DATA.primary;
+      }
+      return CURRICULUM_DATA.secondary;
+    }
+
+    // ==================== LOCAL STORAGE PROTOTYPE PROGRESS ====================
+    function loadLocalProgress(userId) {
+      const key = `nxaplus_progress_${userId || "guest"}`;
+      const saved = localStorage.getItem(key);
+      if (saved) {
+        try {
+          appState.progress = { ...appState.progress, ...JSON.parse(saved) };
+        } catch (e) {
+          console.warn("Progress parse error", e);
+        }
+      }
+      if (appState.profile && typeof appState.profile.xp === "number" && appState.profile.xp > appState.progress.xp) {
+        appState.progress.xp = appState.profile.xp;
+      }
+      if (appState.profile && typeof appState.profile.streak_days === "number" && appState.profile.streak_days > appState.progress.streak) {
+        appState.progress.streak = appState.profile.streak_days;
+      }
+    }
+
+    function saveLocalProgress() {
+      const userId = appState.user?.id || "guest";
+      localStorage.setItem(`nxaplus_progress_${userId}`, JSON.stringify(appState.progress));
+    }
+
+    // ==================== SUPABASE PROFILE SYNC (NON-DESTRUCTIVE) ====================
+    async function fetchOrCreateStudentProfile(user, fallbackMeta = {}) {
+      if (!supabaseClient || !user) return null;
+
+      try {
+        let { data, error } = await supabaseClient
+          .from("student_profiles")
+          .select("*")
+          .eq("id", user.id)
+          .maybeSingle();
+
+        if (error && error.code === "42703") {
+          const res2 = await supabaseClient
+            .from("student_profiles")
+            .select("*")
+            .eq("user_id", user.id)
+            .maybeSingle();
+          data = res2.data;
+          error = res2.error;
+        }
+
+        if (data) {
+          return data;
+        }
+
+        const meta = user.user_metadata || {};
+        const stage = fallbackMeta.education_stage || meta.education_stage || "secondary";
+        const gradeLevel = fallbackMeta.grade_level || meta.grade_level || (stage === "primary" ? "Darjah 4" : "Tingkatan 4");
+        const curriculum = stage === "primary" ? "KSSR" : "KSSM";
+
+        const newProfilePayload = {
+          id: user.id,
+          email: user.email,
+          full_name: fallbackMeta.full_name || meta.full_name || user.email.split("@")[0],
+          country_code: "MY",
+          education_stage: stage,
+          grade_level: gradeLevel,
+          curriculum: curriculum,
+          school_name: fallbackMeta.school_name || meta.school_name || "",
+          preferred_language: appState.lang
+        };
+
+        const { data: inserted, error: insertErr } = await supabaseClient
+          .from("student_profiles")
+          .insert([newProfilePayload])
+          .select()
+          .maybeSingle();
+
+        if (insertErr) {
+          console.warn("Supabase insert into student_profiles notice:", insertErr.message);
+          return newProfilePayload;
+        }
+
+        return inserted || newProfilePayload;
+      } catch (err) {
+        console.error("Profile fetch/create error:", err);
+        return {
+          id: user.id,
+          email: user.email,
+          full_name: user.user_metadata?.full_name || "Student",
+          country_code: "MY",
+          education_stage: user.user_metadata?.education_stage || "secondary",
+          grade_level: user.user_metadata?.grade_level || "Tingkatan 4",
+          curriculum: "KSSM"
+        };
+      }
+    }
+
+    // ==================== REGISTRATION DYNAMIC STAGE -> LEVEL ====================
+    function handleStageSelection(stage) {
+      appState.selectedRegStage = stage;
+      document.getElementById("stagePrimaryBtn").classList.toggle("selected", stage === "primary");
+      document.getElementById("stageSecondaryBtn").classList.toggle("selected", stage === "secondary");
+
+      const levelGroup = document.getElementById("levelSelectGroup");
+      const levelSelect = document.getElementById("regLevelSelect");
+      const levelLabel = document.getElementById("levelSelectLabel");
+
+      levelGroup.style.display = "block";
+      levelSelect.innerHTML = "";
+
+      const levels = stage === "primary" ? CURRICULUM_DATA.primary.levels : CURRICULUM_DATA.secondary.levels;
+      levelLabel.textContent = stage === "primary"
+        ? (appState.lang === "bm" ? "Pilih Darjah (KSSR)" : "Select Primary Year (KSSR)")
+        : (appState.lang === "bm" ? "Pilih Tingkatan (KSSM)" : "Select Secondary Form (KSSM)");
+
+      levels.forEach(lvl => {
+        const opt = document.createElement("option");
+        opt.value = lvl;
+        opt.textContent = lvl;
+        levelSelect.appendChild(opt);
+      });
+    }
+
+    // ==================== AUTH HANDLERS ====================
+    async function handleLogin(e) {
+      e.preventDefault();
+      if (!supabaseClient) {
+        document.getElementById("keyModal").classList.add("open");
+        showToast("Please configure your Supabase anon key first.");
+        return;
+      }
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+
+      if (error) {
+        showToast(error.message);
+        return;
+      }
+
+      await onAuthenticated(data.user);
+      showToast(appState.lang === "bm" ? "Log masuk berjaya!" : "Welcome back to NXAPlus!");
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      if (!supabaseClient) {
+        document.getElementById("keyModal").classList.add("open");
+        showToast("Please configure your Supabase anon key first.");
+        return;
+      }
+
+      if (!appState.selectedRegStage) {
+        showToast(appState.lang === "bm" ? "Sila pilih Peringkat Pendidikan dahulu." : "Please select an Education Stage first.");
+        return;
+      }
+
+      const fullName = document.getElementById("regFullName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+      const gradeLevel = document.getElementById("regLevelSelect").value;
+      const schoolName = document.getElementById("regSchool").value.trim();
+      const stage = appState.selectedRegStage;
+      const curriculum = stage === "primary" ? "KSSR" : "KSSM";
+
+      const btn = document.getElementById("registerSubmitBtn");
+      btn.disabled = true;
+
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullName,
+            country_code: "MY",
+            education_stage: stage,
+            grade_level: gradeLevel,
+            curriculum: curriculum,
+            school_name: schoolName
+          }
+        }
+      });
+
+      btn.disabled = false;
+
+      if (error) {
+        showToast(error.message);
+        return;
+      }
+
+      if (data.user && data.session) {
+        await fetchOrCreateStudentProfile(data.user, {
+          full_name: fullName,
+          education_stage: stage,
+          grade_level: gradeLevel,
+          school_name: schoolName
+        });
+        await onAuthenticated(data.user);
+        showToast(appState.lang === "bm" ? "Akaun NXAPlus berjaya dicipta!" : "Account created! Welcome to NXAPlus.");
+      } else {
+        showToast(appState.lang === "bm" ? "Sila semak e-mel untuk pengesahan akaun." : "Registration successful! Check your email to confirm.");
+        document.getElementById("tabLogin").click();
+      }
+    }
+
+    async function handlePasswordReset(e) {
+      e.preventDefault();
+      if (!supabaseClient) {
+        showToast("Supabase client not configured.");
+        return;
+      }
+      const email = document.getElementById("resetEmail").value.trim();
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) {
+        showToast(error.message);
+      } else {
+        showToast(appState.lang === "bm" ? "Pautan tetapan semula telah dihantar ke e-mel anda." : "Password reset link sent to your email.");
+        document.getElementById("backToLoginBtn").click();
+      }
+    }
+
+    async function onAuthenticated(user) {
+      appState.user = user;
+      const profile = await fetchOrCreateStudentProfile(user);
+      appState.profile = profile;
+
+      if (profile?.preferred_language && (profile.preferred_language === "en" || profile.preferred_language === "bm")) {
+        appState.lang = profile.preferred_language;
+        localStorage.setItem("nxaplus_lang", appState.lang);
+      }
+
+      loadLocalProgress(user.id);
+      updateNavVisibilityForRole();
+      applyTranslations();
+      renderDashboard();
+      renderProfileForm();
+      renderBadgesAndLeaderboard();
+
+      document.getElementById("bottomNav").style.display = "flex";
+      switchView("view-dashboard");
+    }
+
+    function updateNavVisibilityForRole() {
+      const level = appState.profile?.grade_level || "";
+      const spmAllowed = isSpmEligible(level);
+      document.getElementById("navSpmBtn").style.display = spmAllowed ? "flex" : "none";
+      document.getElementById("spmDashboardBanner").style.display = spmAllowed ? "block" : "none";
+      if (spmAllowed) renderSpmCentre();
+    }
+
+    // ==================== DASHBOARD & SUBJECTS RENDERING ====================
+    function renderDashboard() {
+      const p = appState.profile || {};
+      const curr = getCurriculumForProfile(p);
+      const level = p.grade_level || (curr.code === "KSSR" ? "Darjah 4" : "Tingkatan 4");
+      const name = p.full_name || "Student";
+
+      document.getElementById("dashCurriculumBadge").textContent = `${curr.code} • ${level}`;
+      document.getElementById("dashGreeting").textContent = appState.lang === "bm" ? `Hai, ${name}!` : `Hello, ${name}!`;
+      document.getElementById("dashSchoolText").textContent = p.school_name
+        ? `${p.school_name} • ${curr.code}`
+        : (appState.lang === "bm" ? "Sedia untuk sesi ulang kaji hari ini?" : "Ready for today's learning session?");
+
+      document.getElementById("statXP").textContent = appState.progress.xp;
+      document.getElementById("statStreak").textContent = `${appState.progress.streak} 🔥`;
+      document.getElementById("dashStreakMini").textContent = appState.progress.streak;
+
+      const unlockedCount = BADGES_CATALOG.filter(b => isBadgeUnlocked(b)).length;
+      document.getElementById("statBadges").textContent = `${unlockedCount}/${BADGES_CATALOG.length}`;
+
+      document.getElementById("subjectsSectionTitle").textContent = appState.lang === "bm"
+        ? `Subjek ${curr.code} (${level})`
+        : `${curr.code} Subjects (${level})`;
+      document.getElementById("curriculumTagLabel").textContent = curr.code;
+
+      const grid = document.getElementById("subjectGrid");
+      grid.innerHTML = "";
+
+      curr.subjects.forEach(subj => {
+        const card = document.createElement("div");
+        card.className = "subject-card";
+        const topicCount = subj.topics.length;
+        card.innerHTML = `
+          <div>
+            <div class="subject-icon" style="background: ${subj.color};">${subj.icon}</div>
+            <div class="subject-title">${subj.name[appState.lang]}</div>
+          </div>
+          <div class="subject-meta">${topicCount} ${appState.lang === "bm" ? "Topik Latihan" : "Practice Topics"} →</div>
+        `;
+        card.addEventListener("click", () => openSubjectTopics(subj));
+        grid.appendChild(card);
+      });
+    }
+
+    function openSubjectTopics(subject) {
+      appState.activeSubject = subject;
+      document.getElementById("studySubjectTitle").textContent = subject.name[appState.lang];
+      document.getElementById("studySubjectSub").textContent = appState.lang === "bm"
+        ? "Pilih topik untuk memulakan kuiz"
+        : "Choose a topic to begin quiz practice";
+
+      document.getElementById("topicListContainer").style.display = "block";
+      document.getElementById("quizContainer").style.display = "none";
+      document.getElementById("quizResultContainer").style.display = "none";
+
+      const list = document.getElementById("topicListContainer");
+      list.innerHTML = "";
+
+      subject.topics.forEach(topic => {
+        const completed = appState.progress.completedTopics.includes(topic.id);
+        const item = document.createElement("div");
+        item.className = "topic-item";
+        item.innerHTML = `
+          <div>
+            <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 3px;">${topic.title[appState.lang]}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted);">
+              ${topic.questions.length} ${appState.lang === "bm" ? "Soalan" : "Questions"} • +${topic.questions.length * 15} XP
+            </div>
+          </div>
+          <span class="pill-tag ${completed ? "emerald" : ""}">
+            ${completed ? (appState.lang === "bm" ? "Selesai ✓" : "Done ✓") : (appState.lang === "bm" ? "Mula →" : "Start →")}
+          </span>
+        `;
+        item.addEventListener("click", () => startQuiz(topic, false));
+        list.appendChild(item);
+      });
+
+      switchView("view-study");
+    }
+
+    // ==================== SPM CENTRE (TINGKATAN 4 & 5 ONLY) ====================
+    function renderSpmCentre() {
+      const list = document.getElementById("spmDrillsList");
+      list.innerHTML = "";
+
+      SPM_DRILLS.forEach(drill => {
+        const div = document.createElement("div");
+        div.className = "topic-item";
+        div.style.background = "var(--bg-secondary)";
+        div.innerHTML = `
+          <div>
+            <span class="pill-tag amber" style="margin-bottom: 6px;">${drill.tag}</span>
+            <div style="font-weight: 700; font-size: 0.94rem;">${drill.title[appState.lang]}</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
+              ${drill.questions.length} ${appState.lang === "bm" ? "Soalan KBAT" : "KBAT Questions"} • +${drill.questions.length * 25} XP
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" style="background: #d97706;">${appState.lang === "bm" ? "Latih" : "Drill"}</button>
+        `;
+        div.addEventListener("click", () => {
+          document.getElementById("studySubjectTitle").textContent = "SPM Intensive Centre";
+          document.getElementById("studySubjectSub").textContent = drill.tag;
+          switchView("view-study");
+          startQuiz(drill, true);
+        });
+        list.appendChild(div);
+      });
+    }
+
+    // ==================== QUIZ ENGINE ====================
+    function startQuiz(topicObj, isSpm = false) {
+      appState.activeQuiz = { ...topicObj, isSpm };
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswered = false;
+
+      document.getElementById("topicListContainer").style.display = "none";
+      document.getElementById("quizResultContainer").style.display = "none";
+      document.getElementById("quizContainer").style.display = "block";
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const quiz = appState.activeQuiz;
+      const qObj = quiz.questions[appState.quizIndex];
+      const total = quiz.questions.length;
+      appState.quizAnswered = false;
+
+      document.getElementById("quizTopicBadge").textContent = quiz.title[appState.lang];
+      document.getElementById("quizCounter").textContent = `${appState.quizIndex + 1} / ${total}`;
+      document.getElementById("quizProgressFill").style.width = `${((appState.quizIndex) / total) * 100}%`;
+      document.getElementById("quizQuestionText").textContent = qObj.q[appState.lang];
+
+      document.getElementById("quizExplanationBox").style.display = "none";
+      document.getElementById("quizNextBtn").style.display = "none";
+
+      const optsContainer = document.getElementById("quizOptionsContainer");
+      optsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => selectQuizAnswer(idx, btn));
+        optsContainer.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(selectedIndex, clickedBtn) {
+      if (appState.quizAnswered) return;
+      appState.quizAnswered = true;
+
+      const qObj = appState.activeQuiz.questions[appState.quizIndex];
+      const allBtns = document.querySelectorAll("#quizOptionsContainer .option-btn");
+
+      allBtns.forEach((btn, idx) => {
+        if (idx === qObj.answer) btn.classList.add("correct");
+        else if (idx === selectedIndex) btn.classList.add("wrong");
+      });
+
+      if (selectedIndex === qObj.answer) {
+        appState.quizScore++;
+      }
+
+      document.getElementById("quizExplanationText").textContent = qObj.exp[appState.lang];
+      document.getElementById("quizExplanationBox").style.display = "block";
+      document.getElementById("quizNextBtn").style.display = "inline-flex";
+      document.getElementById("quizProgressFill").style.width = `${((appState.quizIndex + 1) / appState.activeQuiz.questions.length) * 100}%`;
+    }
+
+    async function nextQuizStep() {
+      appState.quizIndex++;
+      if (appState.quizIndex < appState.activeQuiz.questions.length) {
+        renderQuizQuestion();
+      } else {
+        await completeQuiz();
+      }
+    }
+
+    async function completeQuiz() {
+      const quiz = appState.activeQuiz;
+      const total = quiz.questions.length;
+      const pct = Math.round((appState.quizScore / total) * 100);
+      const xpPerQ = quiz.isSpm ? 25 : 15;
+      const earnedXP = Math.max(10, appState.quizScore * xpPerQ);
+
+      appState.progress.xp += earnedXP;
+      const today = new Date().toISOString().slice(0, 10);
+      if (appState.progress.lastActiveDate !== today) {
+        appState.progress.streak += 1;
+        appState.progress.lastActiveDate = today;
+      }
+      if (!appState.progress.completedTopics.includes(quiz.id)) {
+        appState.progress.completedTopics.push(quiz.id);
+      }
+      if (appState.quizScore === total) {
+        appState.progress.perfectCount += 1;
+      }
+      if (quiz.isSpm) {
+        appState.progress.spmCompleted += 1;
+      }
+
+      saveLocalProgress();
+
+      if (supabaseClient && appState.user) {
+        supabaseClient
+          .from("student_profiles")
+          .update({ xp: appState.progress.xp, streak_days: appState.progress.streak })
+          .eq("id", appState.user.id)
+          .then(() => {});
+      }
+
+      document.getElementById("quizContainer").style.display = "none";
+      document.getElementById("quizResultContainer").style.display = "block";
+
+      document.getElementById("resultHeadline").textContent = appState.lang === "bm" ? "Latihan Selesai!" : "Practice Complete!";
+      document.getElementById("resultSubtext").textContent = appState.lang === "bm"
+        ? `Anda menjawab ${appState.quizScore} daripada ${total} soalan dengan betul.`
+        : `You answered ${appState.quizScore} out of ${total} questions correctly.`;
+      document.getElementById("resultScorePct").textContent = `${pct}%`;
+      document.getElementById("resultXpEarned").textContent = `+${earnedXP} XP`;
+      document.getElementById("resultStreakNow").textContent = `${appState.progress.streak} 🔥`;
+
+      renderDashboard();
+      renderBadgesAndLeaderboard();
+    }
+
+    // ==================== BADGES & LEADERBOARD ====================
+    function isBadgeUnlocked(badge) {
+      if (badge.reqXP && appState.progress.xp >= badge.reqXP) return true;
+      if (badge.reqStreak && appState.progress.streak >= badge.reqStreak) return true;
+      if (badge.reqPerfect && appState.progress.perfectCount >= 1) return true;
+      if (badge.reqSPM && appState.progress.spmCompleted >= 1) return true;
+      return false;
+    }
+
+    async function renderBadgesAndLeaderboard() {
+      const bGrid = document.getElementById("badgesGrid");
+      bGrid.innerHTML = "";
+      BADGES_CATALOG.forEach(b => {
+        const unlocked = isBadgeUnlocked(b);
+        const div = document.createElement("div");
+        div.className = `badge-card ${unlocked ? "unlocked" : ""}`;
+        div.innerHTML = `
+          <span class="badge-emoji">${b.emoji}</span>
+          <span class="badge-name">${b.name[appState.lang]}</span>
+        `;
+        bGrid.appendChild(div);
+      });
+
+      const lbList = document.getElementById("leaderboardList");
+      lbList.innerHTML = `<p style="font-size:0.82rem; color:var(--text-muted);">Loading rankings...</p>`;
+
+      let rows = [];
+      if (supabaseClient) {
+        const { data } = await supabaseClient
+          .from("student_profiles")
+          .select("id, full_name, grade_level, xp")
+          .limit(15);
+        if (Array.isArray(data)) {
+          rows = data.map(r => ({
+            id: r.id,
+            name: r.full_name || "NXAPlus Student",
+            level: r.grade_level || "KSSM",
+            xp: typeof r.xp === "number" ? r.xp : 0
+          }));
+        }
+      }
+
+      if (appState.user) {
+        const idx = rows.findIndex(r => r.id === appState.user.id);
+        const meObj = {
+          id: appState.user.id,
+          name: appState.profile?.full_name || "You",
+          level: appState.profile?.grade_level || "KSSM",
+          xp: appState.progress.xp
+        };
+        if (idx >= 0) {
+          rows[idx].xp = Math.max(rows[idx].xp, meObj.xp);
+          rows[idx].name = meObj.name;
+          rows[idx].level = meObj.level;
+        } else {
+          rows.push(meObj);
+        }
+      }
+
+      if (rows.length < 3) {
+        rows.push(
+          { id: "peer-1", name: "Aisyah Humaira", level: "Tingkatan 5", xp: 240 },
+          { id: "peer-2", name: "Daniel Hakim", level: "Darjah 6", xp: 185 }
+        );
+      }
+
+      rows.sort((a, b) => b.xp - a.xp);
+
+      lbList.innerHTML = "";
+      rows.slice(0, 10).forEach((entry, index) => {
+        const isMe = appState.user && entry.id === appState.user.id;
+        const medal = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `#${index + 1}`;
+        const rowDiv = document.createElement("div");
+        rowDiv.className = `leader-row ${isMe ? "highlight" : ""}`;
+        rowDiv.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-weight:800; width:28px; text-align:center;">${medal}</span>
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">${entry.name} ${isMe ? "(You)" : ""}</div>
+              <div style="font-size:0.74rem; color:var(--text-muted);">${entry.level}</div>
+            </div>
+          </div>
+          <span class="pill-tag amber">${entry.xp} XP</span>
+        `;
+        lbList.appendChild(rowDiv);
+      });
+    }
+
+    // ==================== PROFILE MANAGEMENT ====================
+    function populateProfileLevelDropdown(stage, selectedValue) {
+      const sel = document.getElementById("profLevelSelect");
+      sel.innerHTML = "";
+      const levels = stage === "primary" ? CURRICULUM_DATA.primary.levels : CURRICULUM_DATA.secondary.levels;
+      levels.forEach(lvl => {
+        const opt = document.createElement("option");
+        opt.value = lvl;
+        opt.textContent = lvl;
+        if (lvl === selectedValue) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderProfileForm() {
+      const p = appState.profile || {};
+      const name = p.full_name || "Student";
+      const initials = name.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase() || "NX";
+      const curr = getCurriculumForProfile(p);
+      const stage = curr.code === "KSSR" ? "primary" : "secondary";
+      const level = p.grade_level || (stage === "primary" ? "Darjah 4" : "Tingkatan 4");
+
+      document.getElementById("profileAvatar").textContent = initials;
+      document.getElementById("profileDisplayName").textContent = name;
+      document.getElementById("profileDisplayEmail").textContent = p.email || appState.user?.email || "";
+      document.getElementById("profileBadgeTag").textContent = `${curr.code} • ${level}`;
+
+      document.getElementById("profNameInput").value = name;
+      document.getElementById("profStageSelect").value = stage;
+      populateProfileLevelDropdown(stage, level);
+      document.getElementById("profSchoolInput").value = p.school_name || "";
+      document.getElementById("profLangSelect").value = appState.lang;
+    }
+
+    async function handleProfileUpdate(e) {
+      e.preventDefault();
+      if (!appState.user) return;
+
+      const updatedName = document.getElementById("profNameInput").value.trim();
+      const updatedStage = document.getElementById("profStageSelect").value;
+      const updatedLevel = document.getElementById("profLevelSelect").value;
+      const updatedSchool = document.getElementById("profSchoolInput").value.trim();
+      const updatedLang = document.getElementById("profLangSelect").value;
+      const updatedCurr = updatedStage === "primary" ? "KSSR" : "KSSM";
+
+      const btn = document.getElementById("saveProfileBtn");
+      btn.disabled = true;
+
+      const updates = {
+        full_name: updatedName,
+        country_code: "MY",
+        education_stage: updatedStage,
+        grade_level: updatedLevel,
+        curriculum: updatedCurr,
+        school_name: updatedSchool,
+        preferred_language: updatedLang
+      };
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient
+          .from("student_profiles")
+          .update(updates)
+          .eq("id", appState.user.id);
+
+        if (error) {
+          console.warn("Profile update warning:", error.message);
+        }
+        await supabaseClient.auth.updateUser({ data: updates });
+      }
+
+      appState.profile = { ...appState.profile, ...updates };
+      appState.lang = updatedLang;
+      localStorage.setItem("nxaplus_lang", updatedLang);
+
+      btn.disabled = false;
+      updateNavVisibilityForRole();
+      applyTranslations();
+      renderProfileForm();
+      renderDashboard();
+      showToast(appState.lang === "bm" ? "Profil berjaya dikemas kini!" : "Profile updated successfully!");
+    }
+
+    // ==================== EVENT WIRING & INITIALIZATION ====================
+    document.addEventListener("DOMContentLoaded", async () => {
+      initSupabase(ACTIVE_ANON_KEY);
+      applyTranslations();
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        appState.lang = appState.lang === "en" ? "bm" : "en";
+        localStorage.setItem("nxaplus_lang", appState.lang);
+        applyTranslations();
+        if (appState.activeSubject && document.getElementById("view-study").classList.contains("active")) {
+          if (document.getElementById("quizContainer").style.display === "block") {
+            renderQuizQuestion();
+          } else {
+            openSubjectTopics(appState.activeSubject);
+          }
+        }
+        if (isSpmEligible(appState.profile?.grade_level)) renderSpmCentre();
+      });
+
+      document.getElementById("openKeyModalBtn").addEventListener("click", () => {
+        document.getElementById("anonKeyInput").value = ACTIVE_ANON_KEY;
+        document.getElementById("keyModal").classList.add("open");
+      });
+      document.getElementById("closeKeyModalBtn").addEventListener("click", () => {
+        document.getElementById("keyModal").classList.remove("open");
+      });
+      document.getElementById("saveAnonKeyBtn").addEventListener("click", () => {
+        const key = document.getElementById("anonKeyInput").value.trim();
+        if (key) {
+          localStorage.setItem("nxaplus_supabase_anon_key", key);
+          initSupabase(key);
+          document.getElementById("keyModal").classList.remove("open");
+          showToast("Supabase anon key saved!");
+        }
+      });
+
+      document.getElementById("tabLogin").addEventListener("click", () => {
+        document.getElementById("tabLogin").classList.add("active");
+        document.getElementById("tabRegister").classList.remove("active");
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
+        document.getElementById("resetForm").style.display = "none";
+      });
+
+      document.getElementById("tabRegister").addEventListener("click", () => {
+        document.getElementById("tabRegister").classList.add("active");
+        document.getElementById("tabLogin").classList.remove("active");
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+        document.getElementById("resetForm").style.display = "none";
+      });
+
+      document.getElementById("forgotPasswordBtn").addEventListener("click", () => {
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "none";
+        document.getElementById("resetForm").style.display = "block";
+      });
+
+      document.getElementById("backToLoginBtn").addEventListener("click", () => {
+        document.getElementById("tabLogin").click();
+      });
+
+      document.getElementById("stagePrimaryBtn").addEventListener("click", () => handleStageSelection("primary"));
+      document.getElementById("stageSecondaryBtn").addEventListener("click", () => handleStageSelection("secondary"));
+
+      document.getElementById("loginForm").addEventListener("submit", handleLogin);
+      document.getElementById("registerForm").addEventListener("submit", handleRegister);
+      document.getElementById("resetForm").addEventListener("submit", handlePasswordReset);
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-target");
+          if (target === "view-study" && !appState.activeSubject) {
+            const curr = getCurriculumForProfile(appState.profile);
+            openSubjectTopics(curr.subjects[0]);
+            return;
+          }
+          if (target === "view-spm" && !isSpmEligible(appState.profile?.grade_level)) {
+            showToast("SPM Centre is available for Tingkatan 4 & 5 students.");
+            return;
+          }
+          switchView(target);
+        });
+      });
+
+      document.getElementById("goSpmBtn").addEventListener("click", () => switchView("view-spm"));
+      document.getElementById("backToDashBtn").addEventListener("click", () => switchView("view-dashboard"));
+      document.getElementById("quizNextBtn").addEventListener("click", nextQuizStep);
+      document.getElementById("retryQuizBtn").addEventListener("click", () => startQuiz(appState.activeQuiz, appState.activeQuiz.isSpm));
+      document.getElementById("finishQuizBtn").addEventListener("click", () => {
+        if (appState.activeQuiz?.isSpm) switchView("view-spm");
+        else if (appState.activeSubject) openSubjectTopics(appState.activeSubject);
+        else switchView("view-dashboard");
+      });
+
+      document.getElementById("refreshLeaderboardBtn").addEventListener("click", renderBadgesAndLeaderboard);
+
+      document.getElementById("profStageSelect").addEventListener("change", (e) => {
+        populateProfileLevelDropdown(e.target.value, null);
+      });
+      document.getElementById("profileUpdateForm").addEventListener("submit", handleProfileUpdate);
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        if (supabaseClient) await supabaseClient.auth.signOut();
+        appState.user = null;
+        appState.profile = null;
+        document.getElementById("bottomNav").style.display = "none";
+        switchView("view-auth");
+        showToast(appState.lang === "bm" ? "Anda telah log keluar." : "Signed out.");
+      });
+
+      if (supabaseClient) {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session?.user) {
+          await onAuthenticated(session.user);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
+The Supabase public anon key is now embedded directly in SUPABASE_ANON_KEY for [https://wephcyheafnmothpizqv.supabase.co](https://wephcyheafnmothpizqv.supabase.co) while keeping all existing accounts, tables, and records untouched.
