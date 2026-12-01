@@ -109,9 +109,9 @@ button,input,select{font:inherit}button{cursor:pointer}.app{max-width:650px;marg
 </div>
 
 <script>
-/* CONFIG: use the Supabase publishable/anon key only. Never use service_role. */
+/* CONFIG: browser-safe Supabase anon key only. Never put service_role or secret keys here. */
 const SUPABASE_URL = "https://wephcyheafnmothpizqv.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLIC_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndlcGhjeWhlYWZubW90aHBpenF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODk1ODgsImV4cCI6MjExMTY2NTU4OH0.fSYJr0QoCCzHrJsvCjM9KPojjFJUw1PO37z1s_H-GFE";
 let supabaseClient = null, currentUser = null, currentProfile = null, authMode = "login";
 
 const bank = {
