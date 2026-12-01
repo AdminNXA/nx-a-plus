@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c45e8">
+<title>NX A+ — Matematik</title>
+<style>
+:root{--ink:#202044;--muted:#6f7092;--purple:#6c45e8;--pink:#ff5da2;--yellow:#ffd34e;--mint:#42d6b0;--sky:#57b8ff;--paper:#f6f4ff;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f9f3ff,#eef8ff 65%,#fff7e9);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);min-height:100vh}
+.app{max-width:520px;margin:auto;padding:16px 16px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 16px}
+.logo{font-weight:1000;font-size:25px;letter-spacing:-1px;color:var(--purple)}.logo span{color:var(--pink)}
+.pill{background:#fff;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:800;box-shadow:0 5px 16px #46318b12}
+.hero{background:linear-gradient(130deg,#7048ed,#9b55ed 58%,#ff68a8);border-radius:28px;padding:22px;color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 30px #7549d633}
+.hero:after{content:"✦";position:absolute;font-size:130px;right:8px;top:-22px;color:#ffffff22}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:29px;line-height:1.08;margin:8px 0}.hero p{margin:8px 0 16px;opacity:.92;font-size:14px;max-width:300px}
+.stats{display:flex;gap:9px}.stat{background:#ffffff25;border:1px solid #ffffff35;border-radius:15px;padding:9px 12px;font-size:12px;font-weight:800}.stat b{display:block;font-size:18px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:23px 2px 11px}.sectionhead h2{margin:0;font-size:18px}.sectionhead small{color:var(--muted);font-weight:700}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 24px #43328a0d;border:1px solid #eeeaff}
+.mission{display:flex;align-items:center;gap:13px}.emoji{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:#fff0c9;flex-shrink:0}.mission h3{margin:0 0 3px;font-size:15px}.mission p{margin:0;color:var(--muted);font-size:12px}.progress{height:8px;background:#eeeafa;border-radius:99px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));border-radius:99px;transition:width .3s}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:11px}.subject{border:0;text-align:left;background:#fff;padding:15px;border-radius:20px;box-shadow:0 7px 20px #43328a0d;color:var(--ink);font:inherit}.subject strong{display:block;margin-top:8px}.subject small{color:var(--muted)}.subject .emoji{width:42px;height:42px;font-size:22px;border-radius:14px}
+button{cursor:pointer}.primary{border:0;background:linear-gradient(100deg,#7048ed,#a14fe9);color:#fff;border-radius:16px;padding:14px 18px;font-size:15px;font-weight:900;width:100%;box-shadow:0 8px 18px #7449d633}
+.secondary{border:0;background:#f0edff;color:var(--purple);border-radius:14px;padding:11px 14px;font-weight:850}
+.screen{display:none}.screen.active{display:block}.back{border:0;background:#fff;border-radius:12px;padding:9px 12px;font-weight:800;color:var(--purple);margin-bottom:13px}
+.quiztop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.bar{height:9px;background:#e9e4fa;border-radius:99px;overflow:hidden;margin-bottom:20px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));width:0}
+.qtag{font-size:11px;font-weight:900;color:var(--purple);letter-spacing:1px;text-transform:uppercase}.question{font-size:23px;line-height:1.25;margin:9px 0 18px;font-weight:900}.answers{display:grid;gap:10px}.answer{background:#fff;border:2px solid #eeeafa;border-radius:16px;padding:14px;text-align:left;font:inherit;font-weight:800;color:var(--ink);display:flex;gap:11px;align-items:center}.answer .letter{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#f1edff;color:var(--purple);font-weight:900}.answer.correct{border-color:#35c99e;background:#effdf8}.answer.wrong{border-color:#ff709d;background:#fff2f6}
+.feedback{margin-top:14px;padding:14px;border-radius:16px;background:#f3f0ff;font-size:14px;line-height:1.45;display:none}.feedback.show{display:block}.feedback b{display:block;margin-bottom:4px}
+.result{text-align:center;padding:25px 18px}.trophy{font-size:65px}.result h2{font-size:27px;margin:7px}.result .bigscore{font-size:42px;color:var(--purple);font-weight:1000}.muted{color:var(--muted);font-size:13px}
+.footer{text-align:center;color:#9694b2;font-size:11px;margin:22px 0 4px}
+@media(min-width:520px){.app{padding-top:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="logo">NX <span>A+</span></div><div class="pill">🎮 LEARN • PLAY • SCORE</div></div>
+
+  <section id="home" class="screen active">
+    <div class="hero">
+      <div class="eyebrow">SPM MATEMATIK • LEVEL UP!</div>
+      <h1>Jom kumpul<br>markah A+! 🚀</h1>
+      <p>Belajar sikit demi sikit. Jawab soalan, kumpul XP dan kuasai Matematik.</p>
+      <div class="stats">
+        <div class="stat">⭐ XP <b id="xp">0</b></div>
+        <div class="stat">🔥 STREAK <b id="streak">0</b></div>
+        <div class="stat">🏆 BADGE <b id="badges">0</b></div>
+      </div>
+    </div>
+    <div class="sectionhead"><h2>Misi hari ini</h2><small id="missionCount">0 / 5 soalan</small></div>
+    <div class="card">
+      <div class="mission"><div class="emoji">🧠</div><div><h3>Math Starter Pack</h3><p>Jawab 5 soalan untuk dapat 50 XP bonus!</p></div></div>
+      <div class="progress"><i id="missionProgress"></i></div>
+    </div>
+    <div class="sectionhead"><h2>Pilih cabaran</h2><small>SPM Matematik</small></div>
+    <div class="subjects">
+      <button class="subject" onclick="startQuiz('Asas Nombor')"><div class="emoji">🔢</div><strong>Asas Nombor</strong><small>Level 1 • 5 soalan</small></button>
+      <button class="subject" onclick="startQuiz('Algebra')"><div class="emoji" style="background:#ffe5f0">🧩</div><strong>Algebra</strong><small>Level 1 • 5 soalan</small></button>
+      <button class="subject" onclick="startQuiz('Peratus')"><div class="emoji" style="background:#e2f8ff">💯</div><strong>Peratus</strong><small>Level 1 • 5 soalan</small></button>
+      <button class="subject" onclick="startQuiz('Geometri')"><div class="emoji" style="background:#e5fff5">📐</div><strong>Geometri</strong><small>Level 1 • 5 soalan</small></button>
+    </div>
+    <div class="sectionhead"><h2>Tip NX Tutor</h2><small>Study smart ✨</small></div>
+    <div class="card"><b>💡 Tip Matematik</b><p class="muted" style="margin-bottom:0">Baca kehendak soalan dahulu, tulis maklumat penting, kemudian pilih formula. Semak unit dan jawapan akhir!</p></div>
+  </section>
+
+  <section id="quiz" class="screen">
+    <button class="back" onclick="goHome()">← Dashboard</button>
+    <div class="quiztop"><span class="pill" id="topicLabel">MATEMATIK</span><span class="pill">⭐ <span id="quizXP">0</span> XP</span></div>
+    <div class="bar"><i id="quizProgress"></i></div>
+    <div class="qtag" id="qNumber">SOALAN 1 / 5</div>
+    <div class="question" id="question">Soalan</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <button id="nextBtn" class="primary" style="margin-top:16px;display:none" onclick="nextQuestion()">Soalan seterusnya →</button>
+  </section>
+
+  <section id="result" class="screen">
+    <div class="card result">
+      <div class="trophy" id="resultEmoji">🏆</div>
+      <div class="eyebrow" style="color:var(--purple)">CABARAN SELESAI!</div>
+      <h2 id="resultTitle">Hebat!</h2>
+      <div class="bigscore" id="score">0/5</div>
+      <p class="muted" id="resultText">Teruskan latihan untuk kuasai topik.</p>
+      <div class="stats" style="justify-content:center;margin:17px 0">
+        <div class="stat" style="background:#f2efff;color:var(--ink)">⭐ XP Diperoleh <b id="earned">0</b></div>
+        <div class="stat" style="background:#fff4d9;color:var(--ink)">🎯 Ketepatan <b id="accuracy">0%</b></div>
+      </div>
+      <button class="primary" onclick="goHome()">Kembali ke Dashboard</button>
+      <button class="secondary" style="margin-top:10px;width:100%" onclick="startQuiz(currentTopic)">Main lagi 🔁</button>
+    </div>
+  </section>
+  <div class="footer">NX A+ V1 • Prototype pembelajaran • Kandungan latihan contoh</div>
+</div>
+<script>
+const bank = {
+"Asas Nombor":[
+ {q:"Hitung nilai 18 + 7 × 2.",a:["50","32","36","25"],c:1,e:"Ikut tertib operasi: darab dahulu. 7 × 2 = 14, kemudian 18 + 14 = 32."},
+ {q:"Apakah faktor perdana bagi 18?",a:["2 dan 3","2 dan 9","3 dan 6","1 dan 18"],c:0,e:"18 = 2 × 3 × 3. Faktor perdananya ialah 2 dan 3."},
+ {q:"Bundarkan 7.486 kepada 2 tempat perpuluhan.",a:["7.48","7.49","7.50","7.40"],c:1,e:"Lihat digit ketiga perpuluhan, iaitu 6. Oleh sebab 6 ≥ 5, 7.48 dibundarkan menjadi 7.49."},
+ {q:"Hitung ¾ + ⅛.",a:["⅞","⅝","1","⅝"],c:0,e:"Samakan penyebut: ¾ = ⅝. Jadi ⅝ + ⅛ = ⅞."},
+ {q:"Apakah nilai bagi 5² − 3²?",a:["16","4","34","8"],c:0,e:"5² = 25 dan 3² = 9. Maka 25 − 9 = 16."}
+],
+"Algebra":[
+ {q:"Jika x + 7 = 15, cari nilai x.",a:["7","8","9","22"],c:1,e:"Tolak 7 pada kedua-dua belah: x = 15 − 7 = 8."},
+ {q:"Permudahkan 3a + 5a − 2a.",a:["6a","10a","8a","a"],c:0,e:"Gabungkan sebutan sejenis: (3 + 5 − 2)a = 6a."},
+ {q:"Kembangkan 2(x + 4).",a:["2x + 4","x + 8","2x + 8","6x"],c:2,e:"Darab 2 dengan setiap sebutan dalam kurungan: 2x + 8."},
+ {q:"Jika 3y = 21, berapakah y?",a:["6","7","8","18"],c:1,e:"Bahagi kedua-dua belah dengan 3: y = 21 ÷ 3 = 7."},
+ {q:"Faktorkan 6x + 12.",a:["6(x + 2)","3(2x + 12)","2(6x + 12)","6(x + 12)"],c:0,e:"Faktor sepunya terbesar ialah 6. Maka 6x + 12 = 6(x + 2)."}
+],
+"Peratus":[
+ {q:"Cari 20% daripada RM150.",a:["RM15","RM20","RM30","RM45"],c:2,e:"20/100 × 150 = RM30."},
+ {q:"Harga RM80 dinaikkan sebanyak 10%. Harga baharu ialah…",a:["RM82","RM88","RM90","RM100"],c:1,e:"10% × RM80 = RM8. Harga baharu = RM80 + RM8 = RM88."},
+ {q:"Sebuah baju berharga RM120 diberi diskaun 25%. Berapakah harga selepas diskaun?",a:["RM30","RM80","RM90","RM95"],c:2,e:"Diskaun = 25% × 120 = RM30. Harga selepas diskaun = RM120 − RM30 = RM90."},
+ {q:"Tulis 0.35 sebagai peratus.",a:["3.5%","35%","350%","0.35%"],c:1,e:"Darab nombor perpuluhan dengan 100: 0.35 × 100% = 35%."},
+ {q:"Dalam kelas 40 orang, 30% ialah lelaki. Berapa orang lelaki?",a:["10","12","14","16"],c:1,e:"30/100 × 40 = 12 orang."}
+],
+"Geometri":[
+ {q:"Jumlah sudut dalam sebuah segi tiga ialah…",a:["90°","180°","270°","360°"],c:1,e:"Jumlah sudut pedalaman bagi setiap segi tiga ialah 180°."},
+ {q:"Luas segi empat tepat dengan panjang 8 cm dan lebar 5 cm ialah…",a:["13 cm²","26 cm²","40 cm²","80 cm²"],c:2,e:"Luas = panjang × lebar = 8 × 5 = 40 cm²."},
+ {q:"Perimeter sebuah segi empat sama bersisi 6 cm ialah…",a:["12 cm","18 cm","24 cm","36 cm"],c:2,e:"Perimeter = 4 × sisi = 4 × 6 = 24 cm."},
+ {q:"Sebuah bulatan mempunyai jejari 7 cm. Diameternya ialah…",a:["3.5 cm","7 cm","14 cm","49 cm"],c:2,e:"Diameter = 2 × jejari = 2 × 7 = 14 cm."},
+ {q:"Satu sudut tegak bersamaan…",a:["45°","90°","180°","360°"],c:1,e:"Sudut tegak ialah 90°."}
+]
+};
+let currentTopic="Asas Nombor", questions=[], index=0, correct=0, earned=0, answered=false, totalXP=Number(localStorage.getItem("nxXP")||0), totalDone=Number(localStorage.getItem("nxDone")||0), streak=Number(localStorage.getItem("nxStreak")||0);
+function updateStats(){document.getElementById("xp").textContent=totalXP;document.getElementById("streak").textContent=streak;document.getElementById("badges").textContent=Math.floor(totalDone/5);document.getElementById("missionCount").textContent=Math.min(totalDone%5,5)+" / 5 soalan";document.getElementById("missionProgress").style.width=(totalDone%5)*20+"%";}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function goHome(){updateStats();show("home")}
+function startQuiz(topic){currentTopic=topic;questions=bank[topic];index=0;correct=0;earned=0;show("quiz");renderQuestion()}
+function renderQuestion(){answered=false;let q=questions[index];document.getElementById("topicLabel").textContent=currentTopic.toUpperCase();document.getElementById("quizXP").textContent=earned;document.getElementById("qNumber").textContent=`SOALAN ${index+1} / ${questions.length}`;document.getElementById("quizProgress").style.width=(index/questions.length*100)+"%";document.getElementById("question").textContent=q.q;document.getElementById("feedback").className="feedback";document.getElementById("feedback").innerHTML="";document.getElementById("nextBtn").style.display="none";document.getElementById("answers").innerHTML="";q.a.forEach((ans,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${ans}</span>`;b.onclick=()=>choose(i,b);document.getElementById("answers").appendChild(b)})}
+function choose(choice,button){if(answered)return;answered=true;let q=questions[index],right=choice===q.c;document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct")});if(!right)button.classList.add("wrong");if(right){correct++;earned+=10;streak++;}else{streak=0;}let f=document.getElementById("feedback");f.className="feedback show";f.innerHTML=`<b>${right?"🎉 Betul! +10 XP":"💪 Belum tepat — cuba lagi!"}</b>${q.e}`;document.getElementById("quizXP").textContent=earned;document.getElementById("nextBtn").style.display="block";document.getElementById("nextBtn").textContent=index===questions.length-1?"Lihat keputusan 🏆":"Soalan seterusnya →";totalDone++;localStorage.setItem("nxStreak",streak);localStorage.setItem("nxDone",totalDone);localStorage.setItem("nxXP",totalXP);}
+function nextQuestion(){if(index<questions.length-1){index++;renderQuestion()}else finish()}
+function finish(){let bonus=correct===5?50:0;earned+=bonus;totalXP+=earned;localStorage.setItem("nxXP",totalXP);document.getElementById("resultEmoji").textContent=correct>=4?"🏆":correct>=3?"🌟":"🚀";document.getElementById("resultTitle").textContent=correct>=4?"A+ vibes! Hebat!":correct>=3?"Bagus! Teruskan!":"Practice makes progress!";document.getElementById("score").textContent=correct+"/5";document.getElementById("resultText").textContent=bonus?"Perfect score! Bonus 50 XP unlocked!":"Semak penerangan dan cuba lagi untuk tingkatkan skor.";document.getElementById("earned").textContent=earned+" XP";document.getElementById("accuracy").textContent=(correct*20)+"%";show("result");updateStats()}
+updateStats();
+</script>
+</body>
+</html>
