@@ -134,4 +134,14 @@ function finish(){let bonus=correct===5?50:0;earned+=bonus;totalXP+=earned;local
 updateStats();
 </script>
 </body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://wephcyheafnmothpizqv.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLIC_ANON_KEY_HERE";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const bank = {
