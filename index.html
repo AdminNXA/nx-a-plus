@@ -133,15 +133,3 @@ function nextQuestion(){if(index<questions.length-1){index++;renderQuestion()}el
 function finish(){let bonus=correct===5?50:0;earned+=bonus;totalXP+=earned;localStorage.setItem("nxXP",totalXP);document.getElementById("resultEmoji").textContent=correct>=4?"🏆":correct>=3?"🌟":"🚀";document.getElementById("resultTitle").textContent=correct>=4?"A+ vibes! Hebat!":correct>=3?"Bagus! Teruskan!":"Practice makes progress!";document.getElementById("score").textContent=correct+"/5";document.getElementById("resultText").textContent=bonus?"Perfect score! Bonus 50 XP unlocked!":"Semak penerangan dan cuba lagi untuk tingkatkan skor.";document.getElementById("earned").textContent=earned+" XP";document.getElementById("accuracy").textContent=(correct*20)+"%";show("result");updateStats()}
 updateStats();
 </script>
-</body>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://wephcyheafnmothpizqv.supabase.co";
-const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLIC_ANON_KEY_HERE";
-
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const bank = {
