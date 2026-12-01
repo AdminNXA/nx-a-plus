@@ -1,148 +1,258 @@
 <!doctype html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6c45e8">
-<title>NX A+ — Matematik</title>
+<title>NX A+ National</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--ink:#202044;--muted:#6f7092;--purple:#6c45e8;--pink:#ff5da2;--yellow:#ffd34e;--mint:#42d6b0;--sky:#57b8ff;--paper:#f6f4ff;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#f9f3ff,#eef8ff 65%,#fff7e9);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);min-height:100vh}
-.app{max-width:520px;margin:auto;padding:16px 16px 32px}
-.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 16px}
-.logo{font-weight:1000;font-size:25px;letter-spacing:-1px;color:var(--purple)}.logo span{color:var(--pink)}
-.pill{background:#fff;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:800;box-shadow:0 5px 16px #46318b12}
-.hero{background:linear-gradient(130deg,#7048ed,#9b55ed 58%,#ff68a8);border-radius:28px;padding:22px;color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 30px #7549d633}
-.hero:after{content:"✦";position:absolute;font-size:130px;right:8px;top:-22px;color:#ffffff22}
-.eyebrow{font-size:12px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;opacity:.85}
-.hero h1{font-size:29px;line-height:1.08;margin:8px 0}.hero p{margin:8px 0 16px;opacity:.92;font-size:14px;max-width:300px}
-.stats{display:flex;gap:9px}.stat{background:#ffffff25;border:1px solid #ffffff35;border-radius:15px;padding:9px 12px;font-size:12px;font-weight:800}.stat b{display:block;font-size:18px}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:23px 2px 11px}.sectionhead h2{margin:0;font-size:18px}.sectionhead small{color:var(--muted);font-weight:700}
-.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 24px #43328a0d;border:1px solid #eeeaff}
-.mission{display:flex;align-items:center;gap:13px}.emoji{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:#fff0c9;flex-shrink:0}.mission h3{margin:0 0 3px;font-size:15px}.mission p{margin:0;color:var(--muted);font-size:12px}.progress{height:8px;background:#eeeafa;border-radius:99px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));border-radius:99px;transition:width .3s}
-.subjects{display:grid;grid-template-columns:1fr 1fr;gap:11px}.subject{border:0;text-align:left;background:#fff;padding:15px;border-radius:20px;box-shadow:0 7px 20px #43328a0d;color:var(--ink);font:inherit}.subject strong{display:block;margin-top:8px}.subject small{color:var(--muted)}.subject .emoji{width:42px;height:42px;font-size:22px;border-radius:14px}
-button{cursor:pointer}.primary{border:0;background:linear-gradient(100deg,#7048ed,#a14fe9);color:#fff;border-radius:16px;padding:14px 18px;font-size:15px;font-weight:900;width:100%;box-shadow:0 8px 18px #7449d633}
-.secondary{border:0;background:#f0edff;color:var(--purple);border-radius:14px;padding:11px 14px;font-weight:850}
-.screen{display:none}.screen.active{display:block}.back{border:0;background:#fff;border-radius:12px;padding:9px 12px;font-weight:800;color:var(--purple);margin-bottom:13px}
-.quiztop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.bar{height:9px;background:#e9e4fa;border-radius:99px;overflow:hidden;margin-bottom:20px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--sky));width:0}
-.qtag{font-size:11px;font-weight:900;color:var(--purple);letter-spacing:1px;text-transform:uppercase}.question{font-size:23px;line-height:1.25;margin:9px 0 18px;font-weight:900}.answers{display:grid;gap:10px}.answer{background:#fff;border:2px solid #eeeafa;border-radius:16px;padding:14px;text-align:left;font:inherit;font-weight:800;color:var(--ink);display:flex;gap:11px;align-items:center}.answer .letter{width:29px;height:29px;display:grid;place-items:center;border-radius:10px;background:#f1edff;color:var(--purple);font-weight:900}.answer.correct{border-color:#35c99e;background:#effdf8}.answer.wrong{border-color:#ff709d;background:#fff2f6}
-.feedback{margin-top:14px;padding:14px;border-radius:16px;background:#f3f0ff;font-size:14px;line-height:1.45;display:none}.feedback.show{display:block}.feedback b{display:block;margin-bottom:4px}
-.result{text-align:center;padding:25px 18px}.trophy{font-size:65px}.result h2{font-size:27px;margin:7px}.result .bigscore{font-size:42px;color:var(--purple);font-weight:1000}.muted{color:var(--muted);font-size:13px}
-.footer{text-align:center;color:#9694b2;font-size:11px;margin:22px 0 4px}
-@media(min-width:520px){.app{padding-top:24px}}
+:root{--p:#6c45e8;--pink:#ff5da2;--ink:#202044;--muted:#777794;--bg:#f6f4ff;--mint:#42d6b0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#f9f3ff,#eef8ff 65%,#fff7e9);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:650px;margin:auto;padding:15px 15px 35px}
+.top,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.top{margin:5px 0 16px}.logo{font-size:25px;font-weight:1000;color:var(--p)}.logo span{color:var(--pink)}
+.pill{background:#fff;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:850;box-shadow:0 5px 16px #46318b12}
+.screen{display:none}.screen.active{display:block}.hero{background:linear-gradient(130deg,#7048ed,#9b55ed 58%,#ff68a8);border-radius:26px;padding:23px;color:#fff;box-shadow:0 14px 30px #7549d633}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}.hero h1{font-size:29px;line-height:1.12;margin:9px 0}.hero p{font-size:14px;opacity:.92}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.stat{background:#ffffff25;border:1px solid #ffffff35;border-radius:15px;padding:9px 12px;font-size:12px;font-weight:800}.stat b{display:block;font-size:19px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:23px 2px 11px;gap:10px}.sectionhead h2{font-size:18px;margin:0}.sectionhead small{color:var(--muted);font-weight:700}
+.card{background:#fff;border-radius:21px;padding:17px;box-shadow:0 8px 24px #43328a0d;border:1px solid #eeeaff;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.subject{border:0;text-align:left;background:#fff;padding:15px;border-radius:19px;box-shadow:0 7px 20px #43328a0d;color:var(--ink)}.subject strong{display:block;margin-top:8px}.subject small{color:var(--muted)}
+.primary,.secondary,.danger{border:0;border-radius:15px;padding:13px 16px;font-weight:900;width:100%}.primary{background:linear-gradient(100deg,#7048ed,#a14fe9);color:#fff}.secondary{background:#f0edff;color:var(--p)}.danger{background:#fff0f3;color:#b4234c}
+.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:850;margin-bottom:6px}.field input,.field select{display:block;width:100%;padding:13px;border:1px solid #e5e0f4;border-radius:13px;background:#fff;color:var(--ink)}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}.notice,.status{padding:12px;border-radius:13px;background:#f2efff;color:#5741a3;font-size:13px;margin:12px 0;line-height:1.5}.status{text-align:center;font-weight:800;font-size:12px}
+.linkbtn{border:0;background:transparent;color:var(--p);font-weight:850;padding:10px}.smallbtn{border:0;border-radius:12px;background:#f0edff;color:var(--p);padding:9px 12px;font-weight:850}
+.back{border:0;background:#fff;border-radius:12px;padding:10px 13px;font-weight:850;color:var(--p);margin-bottom:13px}
+.bar,.progress{height:9px;background:#e9e4fa;border-radius:99px;overflow:hidden;margin:12px 0}.bar i,.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#57b8ff)}
+.qtag{font-size:11px;font-weight:900;color:var(--p)}.question{font-size:23px;line-height:1.3;margin:10px 0 18px;font-weight:900}.answers{display:grid;gap:10px}
+.answer{background:#fff;border:2px solid #eeeafa;border-radius:15px;padding:14px;text-align:left;font-weight:800;color:var(--ink);display:flex;gap:11px;align-items:center}.answer.correct{border-color:#35c99e;background:#effdf8}.answer.wrong{border-color:#ff709d;background:#fff2f6}.answer:disabled{opacity:1}
+.feedback{display:none;margin-top:14px;padding:14px;border-radius:15px;background:#f3f0ff;font-size:14px;line-height:1.5}.feedback.show{display:block}.result{text-align:center;padding:22px 15px}.bigscore{font-size:42px;color:var(--p);font-weight:1000}
+.listitem{padding:12px 0;border-bottom:1px solid #eeeaf7}.hidden{display:none!important}.footer{text-align:center;color:#9694b2;font-size:11px;margin:22px 0 4px}
+@media(max-width:390px){.hero h1{font-size:25px}.grid{gap:8px}.subject{padding:12px}}
 </style>
 </head>
-<body>
-<div class="app">
-  <div class="top"><div class="logo">NX <span>A+</span></div><div class="pill">🎮 LEARN • PLAY • SCORE</div></div>
+<body><div class="app">
+<header class="top"><div class="logo">NX <span>A+</span> <small style="font-size:11px;color:#777794">NATIONAL</small></div><div class="row"><span id="topUser" class="pill">Guest</span><button id="logoutBtn" class="smallbtn hidden" onclick="logout()">Logout</button></div></header>
+<div id="connectionStatus" class="status">Connecting...</div><div id="message" class="notice hidden" role="status"></div>
 
-  <section id="home" class="screen active">
-    <div class="hero">
-      <div class="eyebrow">SPM MATEMATIK • LEVEL UP!</div>
-      <h1>Jom kumpul<br>markah A+! 🚀</h1>
-      <p>Belajar sikit demi sikit. Jawab soalan, kumpul XP dan kuasai Matematik.</p>
-      <div class="stats">
-        <div class="stat">⭐ XP <b id="xp">0</b></div>
-        <div class="stat">🔥 STREAK <b id="streak">0</b></div>
-        <div class="stat">🏆 BADGE <b id="badges">0</b></div>
-      </div>
-    </div>
-    <div class="sectionhead"><h2>Misi hari ini</h2><small id="missionCount">0 / 5 soalan</small></div>
-    <div class="card">
-      <div class="mission"><div class="emoji">🧠</div><div><h3>Math Starter Pack</h3><p>Jawab 5 soalan untuk dapat 50 XP bonus!</p></div></div>
-      <div class="progress"><i id="missionProgress"></i></div>
-    </div>
-    <div class="sectionhead"><h2>Pilih cabaran</h2><small>SPM Matematik</small></div>
-    <div class="subjects">
-      <button class="subject" onclick="startQuiz('Asas Nombor')"><div class="emoji">🔢</div><strong>Asas Nombor</strong><small>Level 1 • 5 soalan</small></button>
-      <button class="subject" onclick="startQuiz('Algebra')"><div class="emoji" style="background:#ffe5f0">🧩</div><strong>Algebra</strong><small>Level 1 • 5 soalan</small></button>
-      <button class="subject" onclick="startQuiz('Peratus')"><div class="emoji" style="background:#e2f8ff">💯</div><strong>Peratus</strong><small>Level 1 • 5 soalan</small></button>
-      <button class="subject" onclick="startQuiz('Geometri')"><div class="emoji" style="background:#e5fff5">📐</div><strong>Geometri</strong><small>Level 1 • 5 soalan</small></button>
-    </div>
-    <div class="sectionhead"><h2>Tip NX Tutor</h2><small>Study smart ✨</small></div>
-    <div class="card"><b>💡 Tip Matematik</b><p class="muted" style="margin-bottom:0">Baca kehendak soalan dahulu, tulis maklumat penting, kemudian pilih formula. Semak unit dan jawapan akhir!</p></div>
-  </section>
+<section id="authScreen" class="screen active">
+ <div class="hero"><div class="eyebrow">LEARN • PLAY • SCORE</div><h1>Your journey to A+ starts here! 🚀</h1><p>Belajar, bermain dan tingkatkan pencapaian SPM anda. Learn at your own pace.</p></div>
+ <div class="card" style="margin-top:15px">
+  <div class="row"><button class="secondary" onclick="setAuthMode('login')">Login</button><button class="secondary" onclick="setAuthMode('register')">Create account</button></div>
+  <h2 id="authTitle">Welcome back!</h2><p id="authDesc" class="muted">Sign in to continue.</p>
+  <form id="authForm">
+   <div class="field hidden" id="nameField"><label>Full name / Nama penuh</label><input id="authName" maxlength="100" autocomplete="name"></div>
+   <div class="field"><label>Email / Emel</label><input id="authEmail" type="email" required autocomplete="email"></div>
+   <div class="field"><label>Password / Kata laluan (minimum 8 characters)</label><input id="authPassword" type="password" minlength="8" required autocomplete="current-password"></div>
+   <button id="authSubmit" class="primary">Login</button>
+  </form>
+  <button class="linkbtn" onclick="forgotPassword()">Forgot password / Lupa kata laluan?</button>
+  <p class="muted">Keep your password private. Parent or guardian guidance is recommended for younger students.</p>
+ </div>
+</section>
 
-  <section id="quiz" class="screen">
-    <button class="back" onclick="goHome()">← Dashboard</button>
-    <div class="quiztop"><span class="pill" id="topicLabel">MATEMATIK</span><span class="pill">⭐ <span id="quizXP">0</span> XP</span></div>
-    <div class="bar"><i id="quizProgress"></i></div>
-    <div class="qtag" id="qNumber">SOALAN 1 / 5</div>
-    <div class="question" id="question">Soalan</div>
-    <div class="answers" id="answers"></div>
-    <div class="feedback" id="feedback"></div>
-    <button id="nextBtn" class="primary" style="margin-top:16px;display:none" onclick="nextQuestion()">Soalan seterusnya →</button>
-  </section>
+<section id="profileScreen" class="screen">
+ <button class="back" onclick="showScreen('dashboardScreen')">← Dashboard</button>
+ <div class="card"><h2>Complete your profile</h2><p class="muted">Lengkapkan profil pelajar. Fields marked * are required.</p>
+ <form id="profileForm">
+  <div class="field"><label>Full name / Nama penuh *</label><input id="fullName" required maxlength="100"></div>
+  <div class="field"><label>Display name / Nama paparan *</label><input id="displayName" required maxlength="30" placeholder="Nickname shown on leaderboard"></div>
+  <div class="field"><label>Mobile / Telefon *</label><input id="phone" type="tel" required maxlength="25"></div>
+  <div class="field"><label>Country / Negara *</label><select id="country" required><option value="">Loading countries...</option></select></div>
+  <div class="field"><label>State / Region / Negeri atau wilayah *</label><select id="state" required disabled><option value="">Choose country first</option></select></div>
+  <div class="field"><label>Verified school / Sekolah</label><select id="school" disabled><option value="">Choose state first</option></select></div>
+  <div class="field"><label>School not listed? Enter school name / Nama sekolah jika tiada dalam senarai</label><input id="otherSchool" maxlength="150" placeholder="Enter school name if not listed"></div>
+  <div class="field"><label>School student ID (optional)</label><input id="schoolStudentId" maxlength="50"></div>
+  <div class="field"><label>Form / Tingkatan *</label><select id="formLevel" required><option value="">Choose form</option><option value="4">Form 4 / Tingkatan 4</option><option value="5">Form 5 / Tingkatan 5</option></select></div>
+  <label style="display:flex;gap:9px;font-size:12px;line-height:1.5;margin:15px 0"><input id="consent" type="checkbox" required><span>I confirm these details are accurate and agree to use of profile information to operate NX A+. Saya bersetuju dengan penggunaan maklumat profil untuk mengendalikan NX A+.</span></label>
+  <button id="saveProfile" class="primary">Save profile / Simpan profil</button>
+ </form></div>
+</section>
 
-  <section id="result" class="screen">
-    <div class="card result">
-      <div class="trophy" id="resultEmoji">🏆</div>
-      <div class="eyebrow" style="color:var(--purple)">CABARAN SELESAI!</div>
-      <h2 id="resultTitle">Hebat!</h2>
-      <div class="bigscore" id="score">0/5</div>
-      <p class="muted" id="resultText">Teruskan latihan untuk kuasai topik.</p>
-      <div class="stats" style="justify-content:center;margin:17px 0">
-        <div class="stat" style="background:#f2efff;color:var(--ink)">⭐ XP Diperoleh <b id="earned">0</b></div>
-        <div class="stat" style="background:#fff4d9;color:var(--ink)">🎯 Ketepatan <b id="accuracy">0%</b></div>
-      </div>
-      <button class="primary" onclick="goHome()">Kembali ke Dashboard</button>
-      <button class="secondary" style="margin-top:10px;width:100%" onclick="startQuiz(currentTopic)">Main lagi 🔁</button>
-    </div>
-  </section>
-  <div class="footer">NX A+ V1 • Prototype pembelajaran • Kandungan latihan contoh</div>
+<section id="dashboardScreen" class="screen">
+ <div class="hero"><div class="eyebrow">STUDENT DASHBOARD</div><h1>Hello, <span id="welcomeName">Student</span>! 👋</h1><p>Small steps every day. Langkah kecil setiap hari.</p>
+  <div class="stats"><div class="stat">⭐ XP<b id="xp">0</b></div><div class="stat">🔥 STREAK<b id="streak">0</b></div><div class="stat">🏅 BADGES<b id="badges">0</b></div></div>
+ </div>
+ <div class="sectionhead"><h2>Today's mission / Misi hari ini</h2><small id="missionText">0 / 5</small></div>
+ <div class="card"><b>🧠 Math Starter Pack</b><p class="muted">Answer 5 questions to earn a 50 XP bonus!</p><div class="progress"><i id="missionProgress"></i></div></div>
+ <div class="sectionhead"><h2>Choose a challenge / Pilih cabaran</h2><small>SPM Mathematics</small></div>
+ <div class="grid">
+  <button class="subject" onclick="startQuiz('Asas Nombor')">🔢<strong>Asas Nombor</strong><small>Level 1 • 5 questions</small></button>
+  <button class="subject" onclick="startQuiz('Algebra')">🧩<strong>Algebra</strong><small>Level 1 • 5 questions</small></button>
+  <button class="subject" onclick="startQuiz('Peratus')">💯<strong>Peratus</strong><small>Level 1 • 5 questions</small></button>
+  <button class="subject" onclick="startQuiz('Geometri')">📐<strong>Geometri</strong><small>Level 1 • 5 questions</small></button>
+ </div>
+ <div class="sectionhead"><h2>Student tools</h2></div>
+ <div class="grid"><button class="secondary" onclick="showScreen('profileScreen')">👤 My profile</button><button class="secondary" onclick="loadLeaderboard()">🏆 Leaderboard</button></div>
+ <div class="card" style="margin-top:12px"><b>NX Tutor tip 💡</b><p class="muted">Read the question carefully, identify the information, choose the right formula and check your final answer.</p></div>
+</section>
+
+<section id="quizScreen" class="screen">
+ <button class="back" onclick="showScreen('dashboardScreen')">← Dashboard</button>
+ <div class="row"><span class="pill" id="topicLabel">MATHEMATICS</span><span class="pill">⭐ <span id="quizXP">0</span> XP</span></div>
+ <div class="bar"><i id="quizProgress"></i></div><div class="qtag" id="qNumber">QUESTION 1 / 5</div>
+ <div class="question" id="question"></div><div class="answers" id="answers"></div>
+ <div id="feedback" class="feedback"></div><button id="nextBtn" class="primary hidden" style="margin-top:16px" onclick="nextQuestion()">Next question</button>
+</section>
+
+<section id="resultScreen" class="screen">
+ <div class="card result"><div style="font-size:60px">🏆</div><div class="eyebrow" style="color:var(--p)">CHALLENGE COMPLETED</div><h2 id="resultTitle">Well done!</h2><div id="score" class="bigscore">0/5</div><p id="resultText" class="muted"></p>
+ <p>XP earned: <b id="earned">0</b> • Accuracy: <b id="accuracy">0%</b></p>
+ <button class="primary" onclick="showScreen('dashboardScreen')">Back to dashboard</button><button class="secondary" style="margin-top:10px" onclick="startQuiz(currentTopic)">Play again</button></div>
+</section>
+
+<section id="leaderboardScreen" class="screen">
+ <button class="back" onclick="showScreen('dashboardScreen')">← Dashboard</button>
+ <div class="card"><h2>🏆 Leaderboard</h2><p class="muted">Public display names only. Your rank appears when the public leaderboard view is configured.</p><div id="leaderboardList">Loading leaderboard...</div></div>
+</section>
+<div class="footer">NX A+ National V1 • Learning prototype • Bilingual</div>
 </div>
-<script>
-const bank = {
-"Asas Nombor":[
- {q:"Hitung nilai 18 + 7 × 2.",a:["50","32","36","25"],c:1,e:"Ikut tertib operasi: darab dahulu. 7 × 2 = 14, kemudian 18 + 14 = 32."},
- {q:"Apakah faktor perdana bagi 18?",a:["2 dan 3","2 dan 9","3 dan 6","1 dan 18"],c:0,e:"18 = 2 × 3 × 3. Faktor perdananya ialah 2 dan 3."},
- {q:"Bundarkan 7.486 kepada 2 tempat perpuluhan.",a:["7.48","7.49","7.50","7.40"],c:1,e:"Lihat digit ketiga perpuluhan, iaitu 6. Oleh sebab 6 ≥ 5, 7.48 dibundarkan menjadi 7.49."},
- {q:"Hitung ¾ + ⅛.",a:["⅞","⅝","1","⅝"],c:0,e:"Samakan penyebut: ¾ = ⅝. Jadi ⅝ + ⅛ = ⅞."},
- {q:"Apakah nilai bagi 5² − 3²?",a:["16","4","34","8"],c:0,e:"5² = 25 dan 3² = 9. Maka 25 − 9 = 16."}
-],
-"Algebra":[
- {q:"Jika x + 7 = 15, cari nilai x.",a:["7","8","9","22"],c:1,e:"Tolak 7 pada kedua-dua belah: x = 15 − 7 = 8."},
- {q:"Permudahkan 3a + 5a − 2a.",a:["6a","10a","8a","a"],c:0,e:"Gabungkan sebutan sejenis: (3 + 5 − 2)a = 6a."},
- {q:"Kembangkan 2(x + 4).",a:["2x + 4","x + 8","2x + 8","6x"],c:2,e:"Darab 2 dengan setiap sebutan dalam kurungan: 2x + 8."},
- {q:"Jika 3y = 21, berapakah y?",a:["6","7","8","18"],c:1,e:"Bahagi kedua-dua belah dengan 3: y = 21 ÷ 3 = 7."},
- {q:"Faktorkan 6x + 12.",a:["6(x + 2)","3(2x + 12)","2(6x + 12)","6(x + 12)"],c:0,e:"Faktor sepunya terbesar ialah 6. Maka 6x + 12 = 6(x + 2)."}
-],
-"Peratus":[
- {q:"Cari 20% daripada RM150.",a:["RM15","RM20","RM30","RM45"],c:2,e:"20/100 × 150 = RM30."},
- {q:"Harga RM80 dinaikkan sebanyak 10%. Harga baharu ialah…",a:["RM82","RM88","RM90","RM100"],c:1,e:"10% × RM80 = RM8. Harga baharu = RM80 + RM8 = RM88."},
- {q:"Sebuah baju berharga RM120 diberi diskaun 25%. Berapakah harga selepas diskaun?",a:["RM30","RM80","RM90","RM95"],c:2,e:"Diskaun = 25% × 120 = RM30. Harga selepas diskaun = RM120 − RM30 = RM90."},
- {q:"Tulis 0.35 sebagai peratus.",a:["3.5%","35%","350%","0.35%"],c:1,e:"Darab nombor perpuluhan dengan 100: 0.35 × 100% = 35%."},
- {q:"Dalam kelas 40 orang, 30% ialah lelaki. Berapa orang lelaki?",a:["10","12","14","16"],c:1,e:"30/100 × 40 = 12 orang."}
-],
-"Geometri":[
- {q:"Jumlah sudut dalam sebuah segi tiga ialah…",a:["90°","180°","270°","360°"],c:1,e:"Jumlah sudut pedalaman bagi setiap segi tiga ialah 180°."},
- {q:"Luas segi empat tepat dengan panjang 8 cm dan lebar 5 cm ialah…",a:["13 cm²","26 cm²","40 cm²","80 cm²"],c:2,e:"Luas = panjang × lebar = 8 × 5 = 40 cm²."},
- {q:"Perimeter sebuah segi empat sama bersisi 6 cm ialah…",a:["12 cm","18 cm","24 cm","36 cm"],c:2,e:"Perimeter = 4 × sisi = 4 × 6 = 24 cm."},
- {q:"Sebuah bulatan mempunyai jejari 7 cm. Diameternya ialah…",a:["3.5 cm","7 cm","14 cm","49 cm"],c:2,e:"Diameter = 2 × jejari = 2 × 7 = 14 cm."},
- {q:"Satu sudut tegak bersamaan…",a:["45°","90°","180°","360°"],c:1,e:"Sudut tegak ialah 90°."}
-]
-};
-let currentTopic="Asas Nombor", questions=[], index=0, correct=0, earned=0, answered=false, totalXP=Number(localStorage.getItem("nxXP")||0), totalDone=Number(localStorage.getItem("nxDone")||0), streak=Number(localStorage.getItem("nxStreak")||0);
-function updateStats(){document.getElementById("xp").textContent=totalXP;document.getElementById("streak").textContent=streak;document.getElementById("badges").textContent=Math.floor(totalDone/5);document.getElementById("missionCount").textContent=Math.min(totalDone%5,5)+" / 5 soalan";document.getElementById("missionProgress").style.width=(totalDone%5)*20+"%";}
-function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
-function goHome(){updateStats();show("home")}
-function startQuiz(topic){currentTopic=topic;questions=bank[topic];index=0;correct=0;earned=0;show("quiz");renderQuestion()}
-function renderQuestion(){answered=false;let q=questions[index];document.getElementById("topicLabel").textContent=currentTopic.toUpperCase();document.getElementById("quizXP").textContent=earned;document.getElementById("qNumber").textContent=`SOALAN ${index+1} / ${questions.length}`;document.getElementById("quizProgress").style.width=(index/questions.length*100)+"%";document.getElementById("question").textContent=q.q;document.getElementById("feedback").className="feedback";document.getElementById("feedback").innerHTML="";document.getElementById("nextBtn").style.display="none";document.getElementById("answers").innerHTML="";q.a.forEach((ans,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span>${ans}</span>`;b.onclick=()=>choose(i,b);document.getElementById("answers").appendChild(b)})}
-function choose(choice,button){if(answered)return;answered=true;let q=questions[index],right=choice===q.c;document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct")});if(!right)button.classList.add("wrong");if(right){correct++;earned+=10;streak++;}else{streak=0;}let f=document.getElementById("feedback");f.className="feedback show";f.innerHTML=`<b>${right?"🎉 Betul! +10 XP":"💪 Belum tepat — cuba lagi!"}</b>${q.e}`;document.getElementById("quizXP").textContent=earned;document.getElementById("nextBtn").style.display="block";document.getElementById("nextBtn").textContent=index===questions.length-1?"Lihat keputusan 🏆":"Soalan seterusnya →";totalDone++;localStorage.setItem("nxStreak",streak);localStorage.setItem("nxDone",totalDone);localStorage.setItem("nxXP",totalXP);}
-function nextQuestion(){if(index<questions.length-1){index++;renderQuestion()}else finish()}
-function finish(){let bonus=correct===5?50:0;earned+=bonus;totalXP+=earned;localStorage.setItem("nxXP",totalXP);document.getElementById("resultEmoji").textContent=correct>=4?"🏆":correct>=3?"🌟":"🚀";document.getElementById("resultTitle").textContent=correct>=4?"A+ vibes! Hebat!":correct>=3?"Bagus! Teruskan!":"Practice makes progress!";document.getElementById("score").textContent=correct+"/5";document.getElementById("resultText").textContent=bonus?"Perfect score! Bonus 50 XP unlocked!":"Semak penerangan dan cuba lagi untuk tingkatkan skor.";document.getElementById("earned").textContent=earned+" XP";document.getElementById("accuracy").textContent=(correct*20)+"%";show("result");updateStats()}
 
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* CONFIG: use the Supabase publishable/anon key only. Never use service_role. */
 const SUPABASE_URL = "https://wephcyheafnmothpizqv.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_PUBLIC_ANON_OR_PUBLISHABLE_KEY";
+let supabaseClient = null, currentUser = null, currentProfile = null, authMode = "login";
 
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndlcGhjeWhlYWZubW90aHBpenF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODk1ODgsImV4cCI6MjExMTY2NTU4OH0.fSYJr0QoCCzHrJsvCjM9KPojjFJUw1PO37z1s_H-GFE";
+const bank = {
+ "Asas Nombor":[
+  {q:"Hitung nilai 18 + 7 × 2. / Calculate 18 + 7 × 2.",a:["50","32","36","25"],c:1,e:"Darab dahulu: 7 × 2 = 14; 18 + 14 = 32."},
+  {q:"Apakah faktor perdana bagi 18? / Prime factors of 18?",a:["2 dan 3","2 dan 9","3 dan 6","1 dan 18"],c:0,e:"18 = 2 × 3 × 3. Prime factors are 2 and 3."},
+  {q:"Bundarkan 7.486 kepada 2 tempat perpuluhan. / Round to 2 decimal places.",a:["7.48","7.49","7.50","7.40"],c:1,e:"Digit ketiga ialah 6, jadi 7.48 dibundarkan kepada 7.49."},
+  {q:"Hitung ¾ + ⅛. / Calculate ¾ + ⅛.",a:["⅞","⅝","1","⅜"],c:0,e:"¾ = 6/8. Maka 6/8 + 1/8 = 7/8."},
+  {q:"Apakah nilai 5² − 3²? / Calculate 5² − 3².",a:["16","4","34","8"],c:0,e:"25 − 9 = 16."}
+ ],
+ "Algebra":[
+  {q:"Jika x + 7 = 15, cari x. / Find x.",a:["7","8","9","22"],c:1,e:"x = 15 − 7 = 8."},
+  {q:"Permudahkan 3a + 5a − 2a. / Simplify.",a:["6a","10a","8a","a"],c:0,e:"(3 + 5 − 2)a = 6a."},
+  {q:"Kembangkan 2(x + 4). / Expand.",a:["2x + 4","x + 8","2x + 8","6x"],c:2,e:"2 × x + 2 × 4 = 2x + 8."},
+  {q:"Jika 3y = 21, cari y. / Find y.",a:["6","7","8","18"],c:1,e:"y = 21 ÷ 3 = 7."},
+  {q:"Faktorkan 6x + 12. / Factorise.",a:["6(x + 2)","3(2x + 12)","2(6x + 12)","6(x + 12)"],c:0,e:"Common factor is 6: 6(x + 2)."}
+ ],
+ "Peratus":[
+  {q:"Cari 20% daripada RM150. / Find 20% of RM150.",a:["RM15","RM20","RM30","RM45"],c:2,e:"0.20 × 150 = RM30."},
+  {q:"RM80 dinaikkan 10%. Harga baharu? / New price after 10% increase?",a:["RM82","RM88","RM90","RM100"],c:1,e:"10% of RM80 = RM8. New price = RM88."},
+  {q:"RM120 diberi diskaun 25%. Harga selepas diskaun? / Sale price?",a:["RM30","RM80","RM90","RM95"],c:2,e:"25% of RM120 = RM30. Sale price = RM90."},
+  {q:"Tulis 0.35 sebagai peratus. / Convert 0.35 to a percentage.",a:["3.5%","35%","350%","0.35%"],c:1,e:"0.35 × 100% = 35%."},
+  {q:"30% daripada 40 murid ialah lelaki. Berapa orang? / How many boys?",a:["10","12","14","16"],c:1,e:"0.30 × 40 = 12 students."}
+ ],
+ "Geometri":[
+  {q:"Jumlah sudut dalam segi tiga? / Sum of angles in a triangle?",a:["90°","180°","270°","360°"],c:1,e:"The interior angles of a triangle add up to 180°."},
+  {q:"Luas segi empat tepat 8 cm × 5 cm? / Area?",a:["13 cm²","26 cm²","40 cm²","80 cm²"],c:2,e:"Area = length × width = 8 × 5 = 40 cm²."},
+  {q:"Perimeter segi empat sama bersisi 6 cm? / Perimeter?",a:["12 cm","18 cm","24 cm","36 cm"],c:2,e:"4 × 6 = 24 cm."},
+  {q:"Jejari bulatan 7 cm. Diameternya? / Diameter?",a:["3.5 cm","7 cm","14 cm","49 cm"],c:2,e:"Diameter = 2 × radius = 14 cm."},
+  {q:"Satu sudut tegak bersamaan? / A right angle is?",a:["45°","90°","180°","360°"],c:1,e:"A right angle is 90°."}
+ ]
+};
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const storageKey = "nxa_v1_";
+let stats = loadStats(), currentTopic = "Asas Nombor", questions = [], qIndex = 0, correct = 0, earned = 0, answered = false;
 
-console.log("NX A+ Supabase connected");
+function loadStats(){try{return JSON.parse(localStorage.getItem(storageKey+"stats"))||{xp:0,done:0,streak:0,badges:0}}catch(e){return {xp:0,done:0,streak:0,badges:0}}}
+function saveStats(){localStorage.setItem(storageKey+"stats",JSON.stringify(stats));updateStats()}
+function el(id){return document.getElementById(id)}
+function showMessage(text,isError=false){const m=el("message");m.textContent=text;m.classList.remove("hidden");m.style.background=isError?"#fff0f3":"#f2efff";m.style.color=isError?"#a32248":"#5741a3"}
+function clearMessage(){el("message").classList.add("hidden")}
+function showScreen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));el(id).classList.add("active");window.scrollTo(0,0);clearMessage()}
+function setStatus(text,error=false){el("connectionStatus").textContent=text;el("connectionStatus").style.background=error?"#fff0f3":"#e8fff5";el("connectionStatus").style.color=error?"#a32248":"#176b4d"}
+function updateStats(){el("xp").textContent=stats.xp;el("streak").textContent=stats.streak;el("badges").textContent=Math.floor(stats.done/5);el("missionText").textContent=(stats.done%5)+" / 5 questions";el("missionProgress").style.width=((stats.done%5)*20)+"%"}
+function setAuthMode(mode){authMode=mode;el("nameField").classList.toggle("hidden",mode!=="register");el("authTitle").textContent=mode==="register"?"Create your account":"Welcome back!";el("authDesc").textContent=mode==="register"?"Register with your email. Verify it if requested.":"Sign in to continue your learning journey.";el("authSubmit").textContent=mode==="register"?"Create account":"Login";el("authPassword").autocomplete=mode==="register"?"new-password":"current-password"}
+async function init(){
+ if(!window.supabase){setStatus("Supabase library failed to load. Check internet.",true);return}
+ if(!SUPABASE_KEY||SUPABASE_KEY.includes("PASTE_")){setStatus("Add your Supabase public key in the source code.",true);return}
+ try{supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const {error}=await supabaseClient.from("countries").select("code").limit(1);if(error)throw error;setStatus("✓ Supabase connected")}
+ catch(e){setStatus("Supabase connection error: "+e.message,true);return}
+ const {data}=await supabaseClient.auth.getSession();currentUser=data.session?.user||null;
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;});
+ if(currentUser)await enterApp();else showScreen("authScreen");
+}
+el("authForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();if(!supabaseClient)return showMessage("Supabase is not connected.",true);
+ const email=el("authEmail").value.trim(),password=el("authPassword").value;
+ el("authSubmit").disabled=true;
+ try{
+  if(authMode==="register"){
+   const fullName=el("authName").value.trim();if(!fullName)throw new Error("Please enter your full name.");
+   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(error)throw error;
+   if(!data.session){showMessage("Account created. Check your email, verify your address, then return and log in. / Akaun dicipta. Sahkan emel sebelum login.");setAuthMode("login");}
+   else{currentUser=data.user;await enterApp(true)}
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await enterApp();
+  }
+ }catch(e){showMessage(e.message,true)}finally{el("authSubmit").disabled=false}
+});
+async function forgotPassword(){const email=el("authEmail").value.trim();if(!email)return showMessage("Enter your email address first.",true);try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email);if(error)throw error;showMessage("Password reset email sent. Check your inbox.");}catch(e){showMessage(e.message,true)}}
+async function logout(){if(supabaseClient)await supabaseClient.auth.signOut();currentUser=null;currentProfile=null;el("logoutBtn").classList.add("hidden");el("topUser").textContent="Guest";showScreen("authScreen")}
+async function enterApp(){
+ if(!currentUser)return;
+ el("topUser").textContent=currentUser.email||"Student";el("logoutBtn").classList.remove("hidden");
+ try{
+  const {data,error}=await supabaseClient.from("student_profiles").select("*").eq("user_id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  currentProfile=data;
+  if(!data){el("fullName").value=currentUser.user_metadata?.full_name||"";showScreen("profileScreen");await loadCountries();return}
+  el("welcomeName").textContent=data.display_name||data.full_name||"Student";showScreen("dashboardScreen");updateStats();
+ }catch(e){showMessage("Could not load student profile: "+e.message,true);showScreen("profileScreen");await loadCountries()}
+}
+async function loadCountries(){
+ const sel=el("country");sel.innerHTML='<option value="">Choose country</option>';
+ try{const {data,error}=await supabaseClient.from("countries").select("code,name").order("name");if(error)throw error;
+  (data||[]).forEach(c=>{const o=document.createElement("option");o.value=c.code;o.textContent=c.name;sel.appendChild(o)});
+ }catch(e){showMessage("Could not load countries: "+e.message,true)}
+}
+el("country").addEventListener("change",async()=>{
+ const code=el("country").value;el("state").innerHTML='<option value="">Loading states...</option>';el("state").disabled=true;el("school").innerHTML='<option value="">Choose state first</option>';el("school").disabled=true;
+ if(!code)return;
+ try{const {data,error}=await supabaseClient.from("states").select("id,name").eq("country_code",code).order("name");if(error)throw error;
+  el("state").innerHTML='<option value="">Choose state / region</option>';(data||[]).forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name;el("state").appendChild(o)});el("state").disabled=false;
+ }catch(e){showMessage("Could not load states: "+e.message,true)}
+});
+el("state").addEventListener("change",async()=>{
+ const stateId=el("state").value,code=el("country").value;el("school").innerHTML='<option value="">Loading verified schools...</option>';el("school").disabled=true;if(!stateId)return;
+ try{const {data,error}=await supabaseClient.from("schools").select("id,name").eq("country_code",code).eq("state_id",Number(stateId)).eq("is_verified",true).order("name");if(error)throw error;
+  el("school").innerHTML='<option value="">Choose school (or enter below)</option>';(data||[]).forEach(s=>{const o=document.createElement("option");o.value=s.id;o.textContent=s.name;el("school").appendChild(o)});el("school").disabled=false;
+ }catch(e){showMessage("Could not load schools: "+e.message,true);el("school").innerHTML='<option value="">Enter school name below</option>'}
+});
+el("profileForm").addEventListener("submit",async ev=>{
+ ev.preventDefault();if(!currentUser)return showMessage("Please log in again.",true);
+ const countryCode=el("country").value,stateId=el("state").value,schoolId=el("school").value||null,other=el("otherSchool").value.trim();
+ const selectedSchool=el("school").selectedOptions[0]?.textContent||"";
+ const schoolName=other||((schoolId&&selectedSchool!=="Choose school (or enter below)")?selectedSchool:"");
+ const stateName=el("state").selectedOptions[0]?.textContent||"";
+ if(!countryCode||!stateId||!stateName||!schoolName)return showMessage("Select country and state, then choose a school or enter its name.",true);
+ const payload={user_id:currentUser.id,full_name:el("fullName").value.trim(),display_name:el("displayName").value.trim(),school_name:schoolName,state:stateName,form_level:Number(el("formLevel").value),phone:el("phone").value.trim(),consent_confirmed:el("consent").checked,country_code:countryCode,state_id:Number(stateId),school_id:other?null:schoolId,school_student_id:el("schoolStudentId").value.trim()||null};
+ if(!payload.full_name||!payload.display_name||!payload.phone||!payload.form_level||!payload.consent_confirmed)return showMessage("Please complete all required fields and consent.",true);
+ el("saveProfile").disabled=true;
+ try{
+  const {data:existing,error:readError}=await supabaseClient.from("student_profiles").select("user_id").eq("user_id",currentUser.id).maybeSingle();if(readError)throw readError;
+  const result=existing?await supabaseClient.from("student_profiles").update(payload).eq("user_id",currentUser.id).select().single():await supabaseClient.from("student_profiles").insert(payload).select().single();
+  if(result.error)throw result.error;currentProfile=result.data;el("welcomeName").textContent=currentProfile.display_name;showScreen("dashboardScreen");updateStats();showMessage("Profile saved successfully! / Profil berjaya disimpan.");
+ }catch(e){showMessage("Profile save failed: "+e.message,true)}finally{el("saveProfile").disabled=false}
+});
+
+function startQuiz(topic){currentTopic=topic;questions=bank[topic];qIndex=0;correct=0;earned=0;showScreen("quizScreen");renderQuestion()}
+function renderQuestion(){
+ answered=false;const q=questions[qIndex];el("topicLabel").textContent=currentTopic.toUpperCase();el("quizXP").textContent=earned;el("qNumber").textContent=`QUESTION ${qIndex+1} / ${questions.length}`;el("quizProgress").style.width=(qIndex/questions.length*100)+"%";el("question").textContent=q.q;el("feedback").className="feedback";el("feedback").textContent="";el("nextBtn").classList.add("hidden");el("answers").innerHTML="";
+ q.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.innerHTML=`<b>${"ABCD"[i]}.</b> <span></span>`;b.querySelector("span").textContent=answer;b.onclick=()=>chooseAnswer(i,b);el("answers").appendChild(b)})
+}
+function chooseAnswer(choice,button){
+ if(answered)return;answered=true;const q=questions[qIndex],right=choice===q.c;
+ document.querySelectorAll(".answer").forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct")});
+ if(!right)button.classList.add("wrong");if(right){correct++;earned+=10;stats.streak++}else stats.streak=0;
+ stats.done++;const f=el("feedback");f.className="feedback show";f.innerHTML=`<b>${right?"🎉 Correct! +10 XP":"💪 Not quite — keep practising!"}</b>${q.e}`;
+ el("quizXP").textContent=earned;el("nextBtn").classList.remove("hidden");el("nextBtn").textContent=qIndex===questions.length-1?"View results 🏆":"Next question →";saveStats()
+}
+function nextQuestion(){if(qIndex<questions.length-1){qIndex++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){
+ const bonus=correct===5?50:0;earned+=bonus;stats.xp+=earned;saveStats();el("score").textContent=correct+"/5";el("resultTitle").textContent=correct>=4?"A+ vibes! Excellent!":correct>=3?"Good work! Keep going!":"Practice makes progress!";el("resultText").textContent=bonus?"Perfect score! You earned a 50 XP bonus!":"Review the explanations and try again.";el("earned").textContent=earned;el("accuracy").textContent=(correct*20)+"%";showScreen("resultScreen")
+}
+async function loadLeaderboard(){
+ showScreen("leaderboardScreen");const target=el("leaderboardList");target.textContent="Loading...";
+ try{const {data,error}=await supabaseClient.from("leaderboard_public").select("*").limit(20);if(error)throw error;if(!data?.length){target.textContent="No public leaderboard entries yet. Complete the leaderboard setup to publish rankings.";return}
+ target.innerHTML="";data.forEach((r,i)=>{const div=document.createElement("div");div.className="listitem";const name=r.display_name||r.name||"Student";const xp=r.xp??r.total_xp??0;div.textContent=`${i+1}. ${name} — ${xp} XP`;target.appendChild(div)})
+ }catch(e){target.textContent="Leaderboard is not available yet. Check the leaderboard_public view and its column permissions. "+e.message}
+}
+init();
 </script>
+</body>
+</html>
